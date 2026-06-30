@@ -1,0 +1,106 @@
+<app-page-header title="Paramètres" subtitle="Personnalisez votre espace de travail et gérez la sécurité"></app-page-header>
+
+<div class="tabs">
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'general'" (click)="setTab('general')">Général</button>
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'notifications'" (click)="setTab('notifications')">Notifications</button>
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'security'" (click)="setTab('security')">Sécurité</button>
+</div>
+
+@if (tab() === 'general') {
+  <section class="card">
+    <div class="card__body form-grid">
+      <app-field-wrapper label="Langue">
+        <select class="select" [(ngModel)]="language">
+          <option>Anglais</option>
+          <option>Français</option>
+          <option>العربية</option>
+          <option>Italiano</option>
+        </select>
+      </app-field-wrapper>
+      <app-field-wrapper label="Fuseau horaire">
+        <select class="select" [(ngModel)]="timezone">
+          <option>Tunis</option>
+          <option>Paris</option>
+          <option>Dubai</option>
+        </select>
+      </app-field-wrapper>
+      <app-field-wrapper label="Thème">
+        <select class="select" [(ngModel)]="theme">
+          <option>Clair Émeraude Prestige</option>
+          <option>Sombre Noir Or</option>
+          <option>Système</option>
+        </select>
+      </app-field-wrapper>
+      <app-field-wrapper label="Devise">
+        <select class="select" [(ngModel)]="currency">
+          <option>EUR</option>
+          <option>USD</option>
+          <option>TND</option>
+        </select>
+      </app-field-wrapper>
+    </div>
+  </section>
+}
+
+@if (tab() === 'notifications') {
+  <section class="card">
+    <div class="card__body toggle-list">
+      <div class="toggle-row">
+        <div><strong>Nouvelle consultation reçue</strong><p>Recevoir une alerte pour chaque nouvelle demande.</p></div>
+        <label class="switch"><input type="checkbox" [checked]="notifications.newConsultation" (change)="toggleNotification('newConsultation')" /><span></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Rappels de rendez-vous</strong><p>Notifications avant vos visioconférences planifiées.</p></div>
+        <label class="switch"><input type="checkbox" [checked]="notifications.appointmentReminders" (change)="toggleNotification('appointmentReminders')" /><span></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Paiement reçu</strong><p>Alerte lors de la réception d'un paiement client.</p></div>
+        <label class="switch"><input type="checkbox" [checked]="notifications.paymentReceived" (change)="toggleNotification('paymentReceived')" /><span></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Résumé hebdomadaire</strong><p>Rapport hebdomadaire de votre activité.</p></div>
+        <label class="switch"><input type="checkbox" [checked]="notifications.weeklyDigest" (change)="toggleNotification('weeklyDigest')" /><span></span></label>
+      </div>
+      <div class="toggle-row toggle-row--premium">
+        <div>
+          <div class="toggle-row__label">
+            <strong>Actualités produit</strong>
+            <span class="badge-premium">Premium</span>
+          </div>
+          <p>Nouveautés et améliorations de la plateforme.</p>
+        </div>
+        <label class="switch"><input type="checkbox" [checked]="notifications.productUpdates" (change)="toggleNotification('productUpdates')" /><span></span></label>
+      </div>
+    </div>
+  </section>
+}
+
+@if (tab() === 'security') {
+  <section class="card">
+    <div class="card__header"><h2 class="card__title">Modifier le mot de passe</h2></div>
+    <div class="card__body form-grid">
+      <app-field-wrapper label="Mot de passe actuel"><input class="input" type="password" [(ngModel)]="passwordCurrent" /></app-field-wrapper>
+      <app-field-wrapper label="Nouveau mot de passe"><input class="input" type="password" [(ngModel)]="passwordNew" /></app-field-wrapper>
+      <app-field-wrapper label="Confirmer le mot de passe"><input class="input" type="password" [(ngModel)]="passwordConfirm" /></app-field-wrapper>
+      <div class="full-width"><button type="button" class="btn btn--premium" (click)="updatePassword()">Mettre à jour le mot de passe</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__header"><h2 class="card__title">Sessions actives</h2></div>
+    <div class="card__body">
+      @for (s of sessions; track s.id) {
+        <div class="session-row">
+          <div>
+            <strong>{{ s.device }}</strong>
+            <span>{{ s.location }} · {{ s.lastActive }}</span>
+            @if (s.current) { <em class="current">Session actuelle</em> }
+          </div>
+          @if (!s.current) {
+            <button type="button" class="btn btn--outline btn--sm" (click)="revokeSession(s.id)">Révoquer</button>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}

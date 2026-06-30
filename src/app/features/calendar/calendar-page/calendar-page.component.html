@@ -1,0 +1,96 @@
+<app-page-header title="Calendrier de disponibilités" subtitle="Gérez vos créneaux hebdomadaires et vos règles récurrentes">
+  <div class="week-nav">
+    <button type="button" class="btn btn--outline btn--sm" (click)="prevWeek()" aria-label="Semaine précédente">
+      <app-icon name="chevron-left" [size]="16"></app-icon>
+    </button>
+    <span class="week-nav__label">{{ weekLabel() }}</span>
+    <button type="button" class="btn btn--outline btn--sm" (click)="nextWeek()" aria-label="Semaine suivante">
+      <app-icon name="chevron-right" [size]="16"></app-icon>
+    </button>
+  </div>
+</app-page-header>
+
+<div class="calendar-layout">
+  <section class="card calendar-grid-card">
+    <div class="card__body">
+      <div class="schedule-grid schedule-grid--interactive">
+        <div class="schedule-grid__corner"></div>
+        @for (day of weekDays; track day) {
+          <div class="schedule-grid__day">{{ day }}</div>
+        }
+        @for (hour of calendarService.getHours(); track hour; let hi = $index) {
+          <div class="schedule-grid__hour">{{ hour }}:00</div>
+          @for (day of weekDays; track day; let di = $index) {
+            <button
+              type="button"
+              class="schedule-grid__slot schedule-grid__slot--{{ calendarService.grid()[hi][di] }}"
+              (click)="toggleSlot(di, hi)"
+              [attr.aria-label]="day + ' ' + hour + ':00'"
+            ></button>
+          }
+        }
+      </div>
+      <app-schedule-legend></app-schedule-legend>
+    </div>
+  </section>
+
+  <aside class="calendar-side">
+    <section class="card">
+      <div class="card__header rules-header">
+        <h2 class="card__title">Disponibilités récurrentes</h2>
+        <button type="button" class="btn btn--premium btn--sm" (click)="openDialog()">
+          <app-icon name="plus" [size]="14"></app-icon>
+          Nouvelle règle
+        </button>
+      </div>
+      <div class="card__body">
+        @for (rule of calendarService.rules(); track rule.id) {
+          <div class="rule-row">
+            <div>
+              <strong>{{ rule.day }}</strong>
+              <span>{{ rule.from }} — {{ rule.to }}</span>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" (click)="removeRule(rule.id)">
+              <app-icon name="trash-2" [size]="14"></app-icon>
+              Supprimer
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__header"><h2 class="card__title">Cette semaine en un coup d'œil</h2></div>
+      <div class="card__body summary-grid">
+        <div><span>Rendez-vous réservés</span><strong>{{ calendarService.weekSummary.bookedAppointments }}</strong></div>
+        <div><span>Créneaux disponibles</span><strong>{{ calendarService.weekSummary.availableSlots }}</strong></div>
+        <div><span>Heures bloquées</span><strong>{{ calendarService.weekSummary.blockedHours }}</strong></div>
+        <div><span>Taux d'utilisation</span><strong>{{ calendarService.weekSummary.utilisationPercent }} %</strong></div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+@if (dialogOpen) {
+  <div class="dialog-backdrop" (click)="closeDialog()">
+    <div class="dialog" role="dialog" (click)="$event.stopPropagation()">
+      <h2>Nouvelle règle récurrente</h2>
+      <div class="dialog-form">
+        <label>Jour</label>
+        <select class="select" [(ngModel)]="newDay">
+          @for (d of dayOptions; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+        <label>De</label>
+        <input class="input" type="time" [(ngModel)]="newFrom" />
+        <label>À</label>
+        <input class="input" type="time" [(ngModel)]="newTo" />
+      </div>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--outline" (click)="closeDialog()">Annuler</button>
+        <button type="button" class="btn btn--premium" (click)="addRule()">Ajouter la règle</button>
+      </div>
+    </div>
+  </div>
+}

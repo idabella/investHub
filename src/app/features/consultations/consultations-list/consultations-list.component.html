@@ -1,0 +1,83 @@
+<app-page-header
+  title="Consultations"
+  subtitle="Gérez et répondez aux demandes des investisseurs internationaux"
+></app-page-header>
+
+<div class="card filters-card">
+  <div class="card__body">
+    <div class="tabs-row">
+      @for (t of tabs; track t.id) {
+        <button
+          type="button"
+          class="tab-btn"
+          [class.tab-btn--active]="tab() === t.id"
+          (click)="setTab(t.id)"
+        >
+          {{ t.label }}
+        </button>
+      }
+    </div>
+    <div class="filters-row">
+      <input
+        class="input"
+        type="search"
+        placeholder="Rechercher par sujet ou pays…"
+        [ngModel]="q()"
+        (ngModelChange)="onSearch($event)"
+      />
+      <select class="select" [ngModel]="sort()" (ngModelChange)="onSort($event)">
+        <option value="recent">Plus récentes</option>
+        <option value="oldest">Plus anciennes</option>
+        <option value="priority">Par priorité</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="card table-card">
+  <div class="consult-table">
+    <div class="consult-table__head">
+      <span>Pays</span>
+      <span>Sujet</span>
+      <span>Date</span>
+      <span>Statut</span>
+      <span>Note</span>
+    </div>
+    @for (c of paginated(); track c.id) {
+      <a [routerLink]="['/consultations', c.id]" class="consult-table__row">
+        <span class="consult-table__country">
+          <app-country-label [country]="c.country" [countryCode]="c.countryCode" size="sm" />
+        </span>
+        <span class="consult-table__subject">
+          <small>{{ c.id }}</small>
+          {{ c.subject }}
+          @if (c.status === 'pending' && c.hoursAgo > 24) {
+            <span class="urgency"><app-icon name="alert-triangle" [size]="14"></app-icon></span>
+          }
+        </span>
+        <span class="consult-table__date">Il y a {{ c.hoursAgo }} h</span>
+        <span><app-status-badge [status]="c.status" type="consultation"></app-status-badge></span>
+        <span class="consult-table__rating">
+          @if (c.rating) {
+            <span class="consult-table__rating"><app-icon name="star" [size]="14"></app-icon> {{ c.rating }}</span>
+          } @else {
+            —
+          }
+        </span>
+      </a>
+    } @empty {
+      <div class="empty">Aucune consultation ne correspond à vos critères.</div>
+    }
+  </div>
+  <div class="pagination">
+    <span>{{ filtered().length }} résultat(s) — Page {{ page() }} / {{ totalPages() }}</span>
+    <div class="pagination__actions">
+      <button type="button" class="btn btn--outline btn--sm" [disabled]="page() === 1" (click)="prevPage()">
+        Précédent
+      </button>
+      <button type="button" class="btn btn--outline btn--sm" [disabled]="page() === totalPages()" (click)="nextPage()">
+        Suivant
+      </button>
+    </div>
+  </div>
+</div>

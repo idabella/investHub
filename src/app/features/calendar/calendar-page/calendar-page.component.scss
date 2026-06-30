@@ -1,0 +1,150 @@
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &__label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 12rem;
+    text-align: center;
+  }
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 18rem;
+  }
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 3rem repeat(7, 1fr);
+  gap: 2px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+
+  &__corner,
+  &__day,
+  &__hour {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    display: grid;
+    place-items: center;
+    padding: 0.25rem;
+  }
+
+  &__slot {
+    min-height: 1.75rem;
+    border-radius: 0.25rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+
+    &:hover:not(.schedule-grid__slot--booked) {
+      transform: scale(1.05);
+    }
+
+    &--available { background: color-mix(in oklch, var(--success) 25%, white); }
+    &--booked { background: var(--gradient-primary); cursor: not-allowed; }
+    &--blocked { background: var(--muted); }
+    &--free { border: 1px dashed var(--border); background: transparent; }
+  }
+}
+
+.rules-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+
+  span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted-foreground);
+  }
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+    margin-bottom: 0.25rem;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: oklch(0.1 0 0 / 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.dialog {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 24rem;
+  box-shadow: var(--shadow-elegant);
+
+  h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-foreground);
+    margin-top: 0.35rem;
+  }
+}
+
+.calendar-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

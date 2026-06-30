@@ -1,0 +1,41 @@
+<section class="premium-hero">
+  <span class="premium-hero__badge">Premium</span>
+  <h1>Développez votre pratique avec nos services premium</h1>
+  <p>Des outils avancés pour maximiser votre visibilité et automatiser votre activité.</p>
+</section>
+
+<div class="features-grid">
+  @for (f of features; track f.id) {
+    <article class="card feature-card" [class.feature-card--active]="f.status === 'active'">
+      <div class="feature-card__icon">
+        <app-icon [name]="iconName(f)" [size]="22"></app-icon>
+      </div>
+      <div
+        class="feature-card__status"
+        [class.active]="f.status === 'active'"
+        [class.available]="f.status === 'available'"
+      >
+        {{ f.status === 'active' ? 'Actif' : 'Disponible' }}
+      </div>
+      <h2>{{ f.title }}</h2>
+      <p>{{ f.description }}</p>
+      <ul>
+        @for (b of f.benefits; track b) {
+          <li><app-icon name="check" [size]="14" className="check"></app-icon> {{ b }}</li>
+        }
+      </ul>
+      <div class="feature-card__footer">
+        <span class="feature-card__price">{{ f.price }}</span>
+        <button
+          type="button"
+          class="btn"
+          [class.btn--outline]="f.status === 'active'"
+          [class.btn--upgrade]="f.status === 'available'"
+          (click)="onAction(f)"
+        >
+          {{ f.actionLabel }}
+        </button>
+      </div>
+    </article>
+  }
+</div>

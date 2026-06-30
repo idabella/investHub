@@ -1,0 +1,141 @@
+.filters-card {
+  margin-bottom: 1rem;
+}
+
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+
+  &--active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 14rem;
+  }
+}
+
+.consult-table {
+  &__head,
+  &__row {
+    display: grid;
+    grid-template-columns: 1.2fr 3fr 1fr 1fr 0.8fr;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.85rem 1.5rem;
+  }
+
+  &__head {
+    background: color-mix(in oklch, var(--muted) 40%, transparent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  &__row {
+    border-top: 1px solid var(--border);
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: var(--muted);
+    }
+  }
+
+  &__subject {
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      font-size: 0.75rem;
+    }
+  }
+
+  &__date,
+  &__rating {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+  }
+
+  &__country {
+    min-width: 0;
+  }
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--status-warning-foreground);
+  font-weight: 600;
+}
+
+.consult-table__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 767px) {
+  .consult-table__head {
+    display: none;
+  }
+
+  .consult-table__row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

@@ -1,0 +1,147 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.auth-hero {
+  display: none;
+  background: var(--gradient-hero);
+  color: white;
+  padding: 3rem;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (min-width: 1024px) {
+    display: flex;
+  }
+
+  &__logo {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background: var(--gradient-gold);
+    color: var(--sidebar);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &__subtitle {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    max-width: 28rem;
+    line-height: 1.6;
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  &__copy {
+    margin-top: auto;
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+}
+
+.auth-form-section {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: var(--background);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  &__intro {
+    color: var(--muted-foreground);
+    margin: 0 0 1.5rem;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.field-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.input-icon {
+  position: relative;
+
+  &__glyph {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .input {
+    padding-left: 2.25rem;
+  }
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--muted-foreground);
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-link {
+  text-align: center;
+  color: var(--primary);
+  font-size: 0.88rem;
+  margin-top: 0.25rem;
+}
+
+.spinner {
+  animation: spin 0.7s linear infinite;
+}

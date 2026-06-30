@@ -1,0 +1,40 @@
+.country-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+
+  &__flag {
+    flex-shrink: 0;
+    display: inline-block;
+    width: 1.333333em;
+    font-size: var(--country-flag-size, 0.875rem);
+    line-height: 1em;
+    vertical-align: middle;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 75%, transparent);
+  }
+
+  &__name {
+    font-size: var(--country-name-size, inherit);
+    line-height: 1.35;
+    color: inherit;
+  }
+
+  &--sm {
+    --country-flag-size: 0.8125rem;
+    --country-name-size: 0.85rem;
+    gap: 0.4rem;
+  }
+
+  &--md {
+    --country-flag-size: 0.875rem;
+  }
+
+  &--lg {
+    --country-flag-size: 1rem;
+    --country-name-size: 1rem;
+    gap: 0.5rem;
+  }
+}

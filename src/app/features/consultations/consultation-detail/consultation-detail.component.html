@@ -1,0 +1,91 @@
+@if (consultation(); as c) {
+  <a routerLink="/consultations" class="back-link">
+    <app-icon name="arrow-left" [size]="16"></app-icon>
+    Retour aux consultations
+  </a>
+
+  <header class="detail-header">
+    <div class="detail-header__badges">
+      <span class="id-badge">{{ c.id }}</span>
+      <app-status-badge [status]="c.status" type="consultation"></app-status-badge>
+      <app-status-badge [status]="c.priority" type="priority"></app-status-badge>
+      @if (c.status === 'pending' && c.hoursAgo > 24) {
+        <span class="urgency-badge">
+          <app-icon name="alert-triangle" [size]="14"></app-icon>
+          Urgent — +24 h
+        </span>
+      }
+    </div>
+    <h1>{{ c.subject }}</h1>
+    <p class="detail-header__meta">
+      Reçue {{ c.receivedAt }} ·
+      <app-country-label [country]="c.country" [countryCode]="c.countryCode" size="sm" />
+    </p>
+  </header>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section class="card">
+        <div class="card__header"><h2 class="card__title">Question du client</h2></div>
+        <div class="card__body">
+          <p class="question-text">{{ c.question }}</p>
+          @if (c.attachments?.length) {
+            <div class="attachments">
+              <h3>Pièces jointes</h3>
+              @for (file of c.attachments; track file) {
+                <div class="attachment-row">
+                  <app-icon name="paperclip" [size]="16"></app-icon>
+                  {{ file }}
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header"><h2 class="card__title">Votre réponse</h2></div>
+        <div class="card__body">
+          <div class="snippets">
+            <button type="button" class="btn btn--outline btn--sm" (click)="insertSnippet('greeting')">Ajouter une salutation</button>
+            <button type="button" class="btn btn--outline btn--sm" (click)="insertSnippet('pricing')">Insérer les tarifs</button>
+            <button type="button" class="btn btn--outline btn--sm" (click)="insertSnippet('calendar')">Insérer le lien calendrier</button>
+            <button type="button" class="btn btn--outline btn--sm" (click)="insertSnippet('disclaimer')">Insérer la clause</button>
+          </div>
+          <textarea class="textarea reply-area" [(ngModel)]="reply" placeholder="Rédigez votre réponse…"></textarea>
+          <div class="reply-actions">
+            <button type="button" class="btn btn--ghost">
+              <app-icon name="paperclip" [size]="16"></app-icon>
+              Joindre un fichier
+            </button>
+            <div class="reply-actions__right">
+              <button type="button" class="btn btn--outline" (click)="saveDraft()">Enregistrer le brouillon</button>
+              <button type="button" class="btn btn--premium" [disabled]="sending()" (click)="sendResponse()">
+                @if (sending()) { Envoi en cours… } @else { Envoyer la réponse }
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="timeline card">
+      <div class="card__header"><h2 class="card__title">Historique</h2></div>
+      <div class="card__body">
+        @if (c.history?.length) {
+          @for (event of c.history; track event.id) {
+            <div class="timeline-item timeline-item--{{ event.role }}">
+              <div class="timeline-item__dot"></div>
+              <div>
+                <div class="timeline-item__message">{{ event.message }}</div>
+                <div class="timeline-item__meta">{{ event.at }}</div>
+              </div>
+            </div>
+          }
+        } @else {
+          <p class="empty">Aucun historique disponible.</p>
+        }
+      </div>
+    </aside>
+  </div>
+}
