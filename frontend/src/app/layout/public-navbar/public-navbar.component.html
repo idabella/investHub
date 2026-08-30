@@ -1,0 +1,86 @@
+<nav class="nav" [class.nav--scrolled]="navScrolled" [class.nav--open]="mobileMenuOpen">
+  <div class="nav__pill">
+    <a routerLink="/" class="nav__logo">
+      <img src="/logoicon.png" alt="Tunisia Invest" class="nav__logo-img" />
+      <span class="nav__logo-text">Tunisia <span class="nav__logo-accent">Invest</span></span>
+    </a>
+
+    <ul class="nav__links">
+      <li><a routerLink="/" routerLinkActive="nav__link--active" [routerLinkActiveOptions]="{ exact: true }" class="nav__link">{{ t('nav.home') }}</a></li>
+      <li><a routerLink="/" fragment="opportunities" class="nav__link">{{ t('nav.opportunities') }}</a></li>
+      <li><a routerLink="/secteurs" routerLinkActive="nav__link--active" class="nav__link">{{ t('nav.sectors') }}</a></li>
+      <li><a routerLink="/actualites" routerLinkActive="nav__link--active" class="nav__link">{{ t('nav.news') }}</a></li>
+      <li><a routerLink="/evenements" routerLinkActive="nav__link--active" class="nav__link">{{ t('nav.events') }}</a></li>
+      <li><a routerLink="/investir-en-tunisie" routerLinkActive="nav__link--active" class="nav__link">{{ t('nav.invest') }}</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <div class="nav__lang" (click)="toggleLang($event)">
+        <button type="button" class="nav__lang-btn" [attr.aria-expanded]="langOpen">
+          {{ i18n.lang().toUpperCase() }}
+          <app-icon name="chevron-down" [size]="14" />
+        </button>
+        @if (langOpen) {
+          <ul class="nav__lang-menu">
+            @for (l of langs; track l.id) {
+              <li>
+                <button type="button" (click)="setLang(l.id, $event)" [class.is-active]="i18n.lang() === l.id">
+                  {{ l.label }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      @if (auth.isAuthenticated()) {
+        <a [routerLink]="auth.homeRoute()" class="btn btn--sm nav__btn-register">{{ t('nav.workspace') }}</a>
+      } @else {
+        <a routerLink="/auth" class="btn btn--ghost btn--sm nav__btn-login">{{ t('nav.login') }}</a>
+        <a routerLink="/register" class="btn btn--sm nav__btn-register">
+          {{ t('nav.register') }}
+          <app-icon name="arrow-right" [size]="14" />
+        </a>
+      }
+    </div>
+
+    <button class="nav__hamburger" (click)="toggleMobile()" aria-label="Menu">
+      <app-icon [name]="mobileMenuOpen ? 'x' : 'menu'" [size]="22" />
+    </button>
+  </div>
+
+  @if (mobileMenuOpen) {
+    <div class="nav__drawer">
+      <a routerLink="/" class="nav__drawer-link" (click)="mobileMenuOpen = false">
+        <app-icon name="home" [size]="16" /> {{ t('nav.home') }}
+      </a>
+      <a routerLink="/" fragment="opportunities" class="nav__drawer-link" (click)="mobileMenuOpen = false">
+        <app-icon name="briefcase" [size]="16" /> {{ t('nav.opportunities') }}
+      </a>
+      <a routerLink="/secteurs" class="nav__drawer-link" (click)="mobileMenuOpen = false">
+        <app-icon name="layers" [size]="16" /> {{ t('nav.sectors') }}
+      </a>
+      <a routerLink="/actualites" class="nav__drawer-link" (click)="mobileMenuOpen = false">
+        <app-icon name="newspaper" [size]="16" /> {{ t('nav.news') }}
+      </a>
+      <a routerLink="/evenements" class="nav__drawer-link" (click)="mobileMenuOpen = false">
+        <app-icon name="calendar-days" [size]="16" /> {{ t('nav.events') }}
+      </a>
+      <a routerLink="/investir-en-tunisie" class="nav__drawer-link" (click)="mobileMenuOpen = false">
+        <app-icon name="map-pin" [size]="16" /> {{ t('nav.invest') }}
+      </a>
+      <div class="nav__lang-mobile">
+        @for (l of langs; track l.id) {
+          <button type="button" (click)="setLang(l.id, $event)" [class.is-active]="i18n.lang() === l.id">{{ l.label }}</button>
+        }
+      </div>
+      <div class="nav__drawer-actions">
+        @if (auth.isAuthenticated()) {
+          <a [routerLink]="auth.homeRoute()" class="btn btn--lg nav__btn-register">{{ t('nav.workspace') }}</a>
+        } @else {
+          <a routerLink="/auth" class="btn btn--outline btn--lg">{{ t('nav.login') }}</a>
+          <a routerLink="/register" class="btn btn--lg nav__btn-register">{{ t('nav.register') }}</a>
+        }
+      </div>
+    </div>
+  }
+</nav>

@@ -1,0 +1,193 @@
+<app-page-header [title]="t('set.title')" [subtitle]="t('set.subtitle')"></app-page-header>
+
+<div class="tabs">
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'general'" (click)="setTab('general')">{{ t('set.tab.general') }}</button>
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'notifications'" (click)="setTab('notifications')">{{ t('set.tab.notifications') }}</button>
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'security'" (click)="setTab('security')">{{ t('set.tab.security') }}</button>
+</div>
+
+@if (tab() === 'general') {
+  <section class="card">
+    <div class="card__body form-grid">
+      <app-field-wrapper [label]="t('set.lang')">
+        <select class="select" [ngModel]="language" (ngModelChange)="onLanguageChange($event)">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+      </app-field-wrapper>
+      <app-field-wrapper [label]="t('set.timezone')">
+        <select class="select" [(ngModel)]="timezone" (ngModelChange)="onFieldChange()">
+          <option>Tunis (GMT+1)</option>
+          <option>Paris (GMT+2)</option>
+          <option>Dubai (GMT+4)</option>
+          <option>London (GMT+0)</option>
+        </select>
+      </app-field-wrapper>
+      <app-field-wrapper [label]="t('set.theme')">
+        <select class="select" [(ngModel)]="theme" (ngModelChange)="onFieldChange()">
+          <option>Clair Émeraude Prestige</option>
+          <option>Sombre Noir Or</option>
+          <option>Système</option>
+        </select>
+      </app-field-wrapper>
+      <app-field-wrapper [label]="t('set.currency')">
+        <select class="select" [(ngModel)]="currency" (ngModelChange)="onFieldChange()">
+          <option>EUR (€)</option>
+          <option>USD ($)</option>
+          <option>TND (DT)</option>
+        </select>
+      </app-field-wrapper>
+    </div>
+
+    <!-- Action Bar: Save status + Explicit Save Button -->
+    <div class="card__body settings-actions">
+      <div>
+        @if (saveStatus() === 'saved') {
+          <span class="save-status-badge">
+            <app-icon name="check" [size]="15"></app-icon>
+            {{ t('set.saved') }}
+          </span>
+        } @else if (saveStatus() === 'saving') {
+          <span class="save-status-badge save-status-badge--saving">
+            <app-icon name="loader-2" [size]="15" className="spinner"></app-icon>
+            {{ t('set.saving') }}
+          </span>
+        } @else if (saveStatus() === 'unsaved') {
+          <span class="save-status-badge save-status-badge--unsaved">
+            <app-icon name="circle-alert" [size]="15"></app-icon>
+            {{ t('set.unsaved_changes') }}
+          </span>
+        }
+      </div>
+
+      <button type="button" class="btn btn--premium" [disabled]="saving() || !hasUnsavedChanges()" (click)="saveExplicitly()">
+        @if (saving()) {
+          <app-icon name="loader-2" [size]="16" className="spinner"></app-icon>
+          {{ t('set.saving') }}
+        } @else {
+          <app-icon name="check" [size]="16"></app-icon>
+          {{ t('set.save_btn') }}
+        }
+      </button>
+    </div>
+  </section>
+}
+
+@if (tab() === 'notifications') {
+  <section class="card">
+    <div class="card__body toggle-list">
+      <div class="toggle-row">
+        <div>
+          <strong>{{ t('set.notif.new_cst') }}</strong>
+          <p>{{ t('set.notif.new_cst_desc') }}</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" [checked]="notifications.newConsultation" (change)="toggleNotification('newConsultation')" />
+          <span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>{{ t('set.notif.reminders') }}</strong>
+          <p>{{ t('set.notif.reminders_desc') }}</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" [checked]="notifications.appointmentReminders" (change)="toggleNotification('appointmentReminders')" />
+          <span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>{{ t('set.notif.payment') }}</strong>
+          <p>{{ t('set.notif.payment_desc') }}</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" [checked]="notifications.paymentReceived" (change)="toggleNotification('paymentReceived')" />
+          <span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>{{ t('set.notif.digest') }}</strong>
+          <p>{{ t('set.notif.digest_desc') }}</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" [checked]="notifications.weeklyDigest" (change)="toggleNotification('weeklyDigest')" />
+          <span></span>
+        </label>
+      </div>
+      <div class="toggle-row toggle-row--premium">
+        <div>
+          <div class="toggle-row__label">
+            <strong>{{ t('set.notif.product') }}</strong>
+            <span class="badge-premium">Premium</span>
+          </div>
+          <p>{{ t('set.notif.product_desc') }}</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" [checked]="notifications.productUpdates" (change)="toggleNotification('productUpdates')" />
+          <span></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Action Bar: Save status + Explicit Save Button -->
+    <div class="card__body settings-actions">
+      <div>
+        @if (saveStatus() === 'saved') {
+          <span class="save-status-badge">
+            <app-icon name="check" [size]="15"></app-icon>
+            {{ t('set.saved') }}
+          </span>
+        } @else if (saveStatus() === 'saving') {
+          <span class="save-status-badge save-status-badge--saving">
+            <app-icon name="loader-2" [size]="15" className="spinner"></app-icon>
+            {{ t('set.saving') }}
+          </span>
+        } @else if (saveStatus() === 'unsaved') {
+          <span class="save-status-badge save-status-badge--unsaved">
+            <app-icon name="circle-alert" [size]="15"></app-icon>
+            {{ t('set.unsaved_changes') }}
+          </span>
+        }
+      </div>
+
+      <button type="button" class="btn btn--premium" [disabled]="saving() || !hasUnsavedChanges()" (click)="saveExplicitly()">
+        <app-icon name="check" [size]="16"></app-icon>
+        {{ t('set.save_btn') }}
+      </button>
+    </div>
+  </section>
+}
+
+@if (tab() === 'security') {
+  <section class="card">
+    <div class="card__header"><h2 class="card__title">{{ t('set.sec.pw_title') }}</h2></div>
+    <div class="card__body form-grid">
+      <app-field-wrapper [label]="t('set.sec.current_pw')"><input class="input" type="password" [(ngModel)]="passwordCurrent" /></app-field-wrapper>
+      <app-field-wrapper [label]="t('set.sec.new_pw')"><input class="input" type="password" [(ngModel)]="passwordNew" /></app-field-wrapper>
+      <app-field-wrapper [label]="t('set.sec.confirm_pw')"><input class="input" type="password" [(ngModel)]="passwordConfirm" /></app-field-wrapper>
+      <div class="full-width"><button type="button" class="btn btn--premium" (click)="updatePassword()">{{ t('set.sec.update_pw_btn') }}</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__header"><h2 class="card__title">{{ t('set.sec.sessions_title') }}</h2></div>
+    <div class="card__body">
+      @for (s of sessions; track s.id) {
+        <div class="session-row">
+          <div>
+            <strong>{{ s.device }}</strong>
+            <span>{{ s.location }} · {{ s.lastActive }}</span>
+            @if (s.current) { <em class="current">{{ t('set.sec.current_session') }}</em> }
+          </div>
+          @if (!s.current) {
+            <button type="button" class="btn btn--outline btn--sm" (click)="revokeSession(s.id)">{{ t('set.sec.revoke') }}</button>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+

@@ -1,0 +1,26 @@
+<div class="pub">
+  <header class="pub-hero">
+    <div class="pub-wrap">
+      <h1>{{ t('pub.sectors.title') }}</h1>
+      <p>{{ t('pub.sectors.desc') }}</p>
+    </div>
+  </header>
+  <div class="pub-wrap">
+    <div class="pub-grid pub-grid--3">
+      @for (s of sectors(); track s.slug) {
+        <article class="pub-card">
+          <img class="pub-img" [src]="s.img" [alt]="sectorName(s.slug, s.name)" />
+          <div class="pub-card__body">
+            <h3>
+              <app-icon [name]="icon(s.icon)" [size]="18" />
+              {{ sectorName(s.slug, s.name) }}
+            </h3>
+            <p class="pub-muted">{{ sectorDesc(s.slug, s.description) }}</p>
+            <a class="btn btn--sm btn--premium" [routerLink]="['/secteurs', s.slug]">{{ t('pub.sectors.sheet') }}</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,71 @@
+<div class="role-page">
+  <!-- Left hero panel -->
+  <app-auth-hero-panel />
+
+  <!-- Role selection panel -->
+  <section class="role-section">
+    <div class="role-container">
+      <a routerLink="/" class="back-home-link">
+        <app-icon name="arrow-left" [size]="16" />
+        <span>{{ t('auth.hero.back') }}</span>
+      </a>
+
+      <!-- Header -->
+      <div class="role-header">
+        <div class="role-header__step">
+          <span class="role-header__step-badge">{{ t('auth.role.step') }}</span>
+        </div>
+        <h2 class="role-header__title">{{ t('auth.role.title') }}</h2>
+        <p class="role-header__subtitle">
+          {{ t('auth.role.subtitle') }}
+        </p>
+      </div>
+
+      <!-- Role cards grid -->
+      <div class="role-grid" role="radiogroup" aria-label="Sélectionnez votre rôle">
+        @for (role of roles(); track role.id) {
+          <button
+            type="button"
+            class="role-card"
+            [class.role-card--selected]="selectedRole === role.id"
+            (click)="selectRole(role.id)"
+            [attr.aria-pressed]="selectedRole === role.id"
+            [attr.aria-label]="role.title + ': ' + role.description"
+          >
+            <div class="role-card__icon-wrap">
+              <app-icon [name]="role.icon" [size]="26" className="role-card__icon" />
+            </div>
+            <div class="role-card__content">
+              <h3 class="role-card__title">{{ role.title }}</h3>
+              <p class="role-card__desc">{{ role.description }}</p>
+            </div>
+            <div class="role-card__check" aria-hidden="true">
+              @if (selectedRole === role.id) {
+                <app-icon name="check" [size]="14" />
+              }
+            </div>
+          </button>
+        }
+      </div>
+
+      <!-- CTA -->
+      <div class="role-actions">
+        <button
+          type="button"
+          class="btn btn--premium btn--lg role-actions__continue"
+          [disabled]="!selectedRole"
+          (click)="continue()"
+        >
+          {{ t('auth.role.continue') }}
+          <app-icon name="chevron-right" [size]="16" />
+        </button>
+
+        <p class="role-actions__signin">
+          {{ t('auth.role.already_account') }}
+          <a routerLink="/auth" class="role-actions__link">{{ t('auth.role.login_link') }}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+

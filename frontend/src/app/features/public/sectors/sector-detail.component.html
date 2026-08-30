@@ -1,0 +1,56 @@
+<div class="pub">
+  @if (sector(); as s) {
+    <header class="pub-hero">
+      <div class="pub-wrap">
+        <a routerLink="/secteurs" style="color: #e7c27a; display: inline-flex; align-items: center; gap: 0.35rem">
+          <app-icon name="arrow-left" [size]="16" /> Tous les secteurs
+        </a>
+        <h1>{{ s.name }}</h1>
+        <p>{{ s.description }}</p>
+      </div>
+    </header>
+    <div class="pub-wrap">
+      <div class="pub-kpis">
+        @for (k of s.keyFigures; track k.label) {
+          <div class="pub-kpi">
+            <strong>{{ k.value }}</strong>
+            <span class="pub-muted">{{ k.label }}</span>
+          </div>
+        }
+      </div>
+
+      <h2>Évolution sur 5 ans</h2>
+      <div class="pub-chart">
+        @for (p of s.yearSeries; track p.year) {
+          <div class="pub-chart__col">
+            <div class="pub-chart__bar" [style.height.%]="barHeight(p.value, s.yearSeries)"></div>
+            <span class="pub-chart__label">{{ p.year }}</span>
+          </div>
+        }
+      </div>
+
+      <h2 style="margin-top: 2rem">Projets phares</h2>
+      <div class="pub-grid pub-grid--2" style="margin: 1rem 0 2rem">
+        @for (p of s.flagshipProjects; track p.title) {
+          <article class="pub-card">
+            <div class="pub-card__body">
+              <h3>{{ p.title }}</h3>
+              <p class="pub-muted">{{ p.location }} · {{ p.amount }}</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <h2>Avantages fiscaux</h2>
+      <ul class="pub-muted">
+        @for (a of s.fiscalAdvantages; track a) {
+          <li>{{ a }}</li>
+        }
+      </ul>
+
+      <a class="btn btn--premium" routerLink="/" fragment="opportunities" [queryParams]="{ secteur: s.slug }">
+        Voir les annonces du secteur
+      </a>
+    </div>
+  }
+</div>

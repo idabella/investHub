@@ -1,0 +1,18 @@
+<div class="pub">
+  <header class="pub-hero">
+    <div class="pub-wrap">
+      <a routerLink="/actualites" style="color: #e7c27a">← Toutes les actualités</a>
+      @if (item(); as n) {
+        <h1>{{ n.title }}</h1>
+        <p>{{ n.category }} · {{ n.date }} · {{ n.readTime }}</p>
+      }
+    </div>
+  </header>
+  @if (item(); as n) {
+    <div class="pub-wrap" style="max-width: 52rem">
+      <img class="pub-img" [src]="n.img" [alt]="n.title" style="height: 18rem; border-radius: 1rem" />
+      <p class="pub-muted" style="margin-top: 1.25rem">{{ n.summary }}</p>
+      <p class="pub-muted">{{ n.body }}</p>
+    </div>
+  }
+</div>

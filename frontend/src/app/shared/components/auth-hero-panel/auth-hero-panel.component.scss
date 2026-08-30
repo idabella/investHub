@@ -1,0 +1,200 @@
+/* ── Hero branding panel ── */
+.auth-hero {
+  display: none;
+  color: white;
+  padding: 3.5rem 3rem;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  /* Deep navy gradient */
+  background: linear-gradient(160deg, #0f1b35 0%, #1a2d52 45%, #162444 100%);
+
+  /* Hex geometric pattern */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92' viewBox='0 0 80 92'%3E%3Cpath d='M40 4 L76 24 L76 68 L40 88 L4 68 L4 24 Z' fill='none' stroke='%23E7C27A' stroke-width='0.6' stroke-opacity='0.07'/%3E%3C/svg%3E");
+    background-size: 80px 92px;
+    background-repeat: repeat;
+    pointer-events: none;
+  }
+
+  /* Radial glow top-right */
+  &::after {
+    content: '';
+    position: absolute;
+    top: -6rem;
+    right: -6rem;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(231, 194, 122, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    display: flex;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Home link pill */
+  &__home-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    align-self: flex-start;
+    margin-bottom: 2.5rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #ffffff;
+      background: rgba(231, 194, 122, 0.15);
+      border-color: rgba(231, 194, 122, 0.35);
+      transform: translateX(-3px);
+    }
+  }
+
+  &__brand-link {
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* Brand lockup */
+  &__brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  &__brand-icon {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  &__brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  &__brand-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  &__brand-accent {
+    color: #E7C27A;
+  }
+
+  &__brand-tagline {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: rgba(231, 194, 122, 0.65);
+    text-transform: uppercase;
+  }
+
+  /* Gold accent divider */
+  &__accent-line {
+    position: relative;
+    z-index: 1;
+    width: 3rem;
+    height: 2px;
+    background: linear-gradient(90deg, #E7C27A, rgba(231, 194, 122, 0.3));
+    border-radius: 1px;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Subtitle */
+  &__subtitle {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 22rem;
+    margin: 0 0 2.25rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* Feature list */
+  &__features {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.4;
+
+      strong {
+        color: #E7C27A;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* Gold icon pill */
+  &__feature-icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.45rem;
+    border: 1px solid rgba(231, 194, 122, 0.35);
+    background: rgba(231, 194, 122, 0.08);
+    display: grid;
+    place-items: center;
+    color: #E7C27A;
+  }
+
+  /* Copyright */
+  &__copy {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.38);
+    letter-spacing: 0.03em;
+  }
+}

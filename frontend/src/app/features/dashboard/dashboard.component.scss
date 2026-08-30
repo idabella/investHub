@@ -1,0 +1,226 @@
+.dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  &__date {
+    text-transform: capitalize;
+    color: var(--muted-foreground);
+    font-size: 0.88rem;
+    margin: 0 0 0.25rem;
+  }
+
+  &__meta {
+    color: var(--muted-foreground);
+    margin: 0.35rem 0 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0 !important;
+}
+
+.pending-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--section-card-bg);
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: var(--section-card-bg-hover);
+
+    .pending-row__reply {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  &__main {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__subject {
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    align-items: center;
+  }
+
+  &__reply {
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    flex-shrink: 0;
+  }
+}
+
+.urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--status-warning-foreground);
+  font-weight: 600;
+}
+
+.meeting-row {
+  padding: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--section-card-bg);
+  position: relative;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--soon {
+    background: color-mix(in srgb, var(--section-card-bg) 60%, color-mix(in oklch, var(--gold) 40%, transparent));
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  &__date {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__subject {
+    font-weight: 600;
+    margin: 0.25rem 0;
+  }
+
+  &__meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted-foreground);
+    font-size: 0.82rem;
+  }
+
+  &__video {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.schedule-preview {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  &__sub {
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+  }
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 3rem repeat(7, 1fr);
+  gap: 2px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+
+  &__corner,
+  &__day,
+  &__hour {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    display: grid;
+    place-items: center;
+    padding: 0.25rem;
+  }
+
+  &__day {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__slot {
+    min-height: 1.5rem;
+    border-radius: 0.25rem;
+
+    &--available { background: color-mix(in oklch, var(--success) 25%, white); }
+    &--booked { background: var(--gradient-primary); }
+    &--blocked { background: var(--muted); }
+    &--free { border: 1px dashed var(--border); background: transparent; }
+  }
+
+  &--readonly .schedule-grid__slot {
+    pointer-events: none;
+  }
+}
+
+.empty {
+  color: var(--muted-foreground);
+  text-align: center;
+  padding: 1rem;
+}
+
+@media (max-width: 767px) {
+  .pending-row__reply {
+    opacity: 1;
+    transform: none;
+  }
+}

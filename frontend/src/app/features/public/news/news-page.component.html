@@ -1,0 +1,47 @@
+<div class="pub">
+  <header class="pub-hero">
+    <div class="pub-wrap">
+      <h1>{{ t('pub.news.title') }}</h1>
+      <p>{{ t('pub.news.desc') }}</p>
+    </div>
+  </header>
+
+  <div class="pub-wrap">
+    <div class="pub-filters">
+      <input class="input" type="search" [placeholder]="t('pub.news.search_placeholder')" [(ngModel)]="q" (ngModelChange)="load(1)" />
+      <select class="select" [(ngModel)]="sector" (ngModelChange)="load(1)">
+        <option value="">{{ t('landing.sectors.filter.all') }}</option>
+        @for (s of sectors; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+      <select class="select" [(ngModel)]="region" (ngModelChange)="load(1)">
+        <option value="">{{ t('landing.opp.filter.all_regions') }}</option>
+        @for (r of regions; track r) {
+          <option [value]="r">{{ r }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="pub-grid pub-grid--2">
+      @for (item of items(); track item.id) {
+        <article class="pub-card">
+          <img class="pub-img" [src]="item.img" [alt]="newsTitle(item.id, item.title)" />
+          <div class="pub-card__body">
+            <span class="pub-chip">{{ newsCategory(item.id, item.sector) }} · {{ item.region }}</span>
+            <h3 style="margin-top: 0.7rem">{{ newsTitle(item.id, item.title) }}</h3>
+            <p class="pub-muted">{{ newsSummary(item.id, item.summary) }}</p>
+            <a class="btn btn--sm btn--premium" [routerLink]="['/actualites', item.id]">{{ t('pub.news.read') }}</a>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="pub-pager">
+      @for (p of pages(); track p) {
+        <button type="button" [class.is-active]="p === page" (click)="load(p)">{{ p }}</button>
+      }
+    </div>
+  </div>
+</div>
+

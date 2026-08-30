@@ -1,0 +1,38 @@
+<div class="pub">
+  <header class="pub-hero">
+    <div class="pub-wrap">
+      <h1>{{ t('pub.events.title') }}</h1>
+      <p>{{ t('pub.events.desc') }}</p>
+    </div>
+  </header>
+
+  <div class="pub-wrap">
+    <div class="pub-filters">
+      <select class="select" [(ngModel)]="type" (ngModelChange)="load()">
+        <option value="">{{ t('pub.events.all_types') }}</option>
+        <option value="salon">{{ t('pub.events.salons') }}</option>
+        <option value="conference">{{ t('pub.events.conferences') }}</option>
+        <option value="webinar">{{ t('pub.events.webinars') }}</option>
+      </select>
+      <input class="input" type="date" [(ngModel)]="from" (ngModelChange)="load()" />
+    </div>
+
+    <div class="pub-grid pub-grid--2">
+      @for (e of events(); track e.id) {
+        <article class="pub-card">
+          <div class="pub-card__body">
+            <span class="pub-chip">{{ typeLabel(e.type) }}</span>
+            <h3 style="margin-top: 0.7rem">{{ e.title }}</h3>
+            <p class="pub-muted">{{ e.summary }}</p>
+            <div class="pub-meta">
+              <span><app-icon name="calendar" [size]="14" /> {{ e.date }} · {{ e.time }}</span>
+              <span><app-icon name="map-pin" [size]="14" /> {{ e.location }}</span>
+            </div>
+            <a class="btn btn--sm btn--premium" [routerLink]="['/evenements', e.id]">{{ t('pub.events.view_detail') }}</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</div>
+

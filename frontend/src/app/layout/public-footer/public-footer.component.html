@@ -1,0 +1,61 @@
+<footer class="footer" role="contentinfo">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <img src="/logoicon.png" alt="Tunisia Invest" class="footer__logo-img" />
+        <span class="footer__logo-text">Tunisia <span class="footer__logo-accent">Invest</span></span>
+      </div>
+      <p class="footer__tagline">{{ t('footer.tagline') }}</p>
+      <p class="footer__desc">{{ t('footer.desc') }}</p>
+      <div class="footer__socials">
+        <a href="#" class="footer__social-link" aria-label="LinkedIn"><app-icon name="network" [size]="17" /></a>
+        <a href="#" class="footer__social-link" aria-label="Twitter"><app-icon name="at-sign" [size]="17" /></a>
+        <a href="#" class="footer__social-link" aria-label="Facebook"><app-icon name="share-2" [size]="17" /></a>
+        <a href="#" class="footer__social-link" aria-label="YouTube"><app-icon name="play-circle" [size]="17" /></a>
+      </div>
+    </div>
+
+    <div class="footer__links-group">
+      <h4 class="footer__col-title">{{ t('footer.platform') }}</h4>
+      <ul class="footer__col-list">
+        <li><a routerLink="/">{{ t('nav.home') }}</a></li>
+        <li><a routerLink="/" fragment="opportunities">{{ t('nav.opportunities') }}</a></li>
+        <li><a routerLink="/secteurs">{{ t('nav.sectors') }}</a></li>
+        <li><a routerLink="/actualites">{{ t('nav.news') }}</a></li>
+        <li><a routerLink="/evenements">{{ t('nav.events') }}</a></li>
+        <li><a routerLink="/investir-en-tunisie">{{ t('nav.invest') }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__links-group">
+      <h4 class="footer__col-title">{{ t('nav.register') }}</h4>
+      <ul class="footer__col-list">
+        <li><a routerLink="/register/form" [queryParams]="{ role: 'investor' }">{{ t('role.investor') }}</a></li>
+        <li><a routerLink="/register/form" [queryParams]="{ role: 'expert' }">{{ t('role.expert') }}</a></li>
+        <li><a routerLink="/register/form" [queryParams]="{ role: 'local-partner' }">{{ t('role.local-partner') }}</a></li>
+        <li><a routerLink="/register/form" [queryParams]="{ role: 'international-company' }">{{ t('role.international-company') }}</a></li>
+        <li><a routerLink="/auth">{{ t('nav.login') }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__contact">
+      <h4 class="footer__col-title">{{ t('footer.contact') }}</h4>
+      <ul class="footer__contact-list">
+        <li><app-icon name="map-pin" [size]="15" /><span>{{ t('footer.address') }}</span></li>
+        <li><app-icon name="phone" [size]="15" /><span>+216 71 800 800</span></li>
+        <li><app-icon name="mail" [size]="15" /><span>contact&#64;tunisiainvest.tn</span></li>
+        <li><app-icon name="clock" [size]="15" /><span>{{ t('footer.hours') }}</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© 2026 Tunisia Invest. {{ t('footer.rights') }}</span>
+      <div class="footer__legal">
+        <a href="#">{{ t('footer.legal') }}</a>
+        <a href="#">{{ t('footer.privacy') }}</a>
+        <a href="#">{{ t('footer.terms') }}</a>
+      </div>
+    </div>
+  </div>
+</footer>

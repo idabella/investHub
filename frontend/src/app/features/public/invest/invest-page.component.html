@@ -1,0 +1,87 @@
+<div class="pub">
+  <header class="pub-hero">
+    <div class="pub-wrap">
+      <h1>{{ t('pub.invest.title') }}</h1>
+      <p>{{ t('pub.invest.desc') }}</p>
+    </div>
+  </header>
+
+  @if (guide(); as g) {
+    <div class="pub-wrap">
+      <h2>{{ t('pub.invest.advantages') }}</h2>
+      <div class="pub-grid pub-grid--2" style="margin: 1rem 0 2rem">
+        @for (a of g.advantages; track a.title) {
+          <article class="pub-card">
+            <div class="pub-card__body">
+              <h3>{{ a.title }}</h3>
+              <p class="pub-muted">{{ a.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <h2>{{ t('pub.invest.incentives') }}</h2>
+      <div class="pub-card" style="margin: 1rem 0 2rem; overflow: auto">
+        <table class="pub-table">
+          <thead>
+            <tr>
+              <th>{{ t('pub.invest.sector') }}</th>
+              <th>{{ t('pub.invest.incentive') }}</th>
+              <th>{{ t('pub.invest.duration') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of g.fiscalIncentives; track row.sector) {
+              <tr>
+                <td>{{ row.sector }}</td>
+                <td>{{ row.incentive }}</td>
+                <td>{{ row.duration }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{{ t('pub.invest.freezones') }}</h2>
+      <div class="pub-grid pub-grid--3" style="margin: 1rem 0 2rem">
+        @for (z of g.freeZones; track z.name) {
+          <article class="pub-card">
+            <div class="pub-card__body">
+              <span class="pub-chip">{{ z.city }}</span>
+              <h3 style="margin-top: 0.7rem">{{ z.name }}</h3>
+              <p class="pub-muted">{{ z.focus }}</p>
+              <ul class="pub-muted">
+                @for (b of z.benefits; track b) {
+                  <li>{{ b }}</li>
+                }
+              </ul>
+            </div>
+          </article>
+        }
+      </div>
+
+      <h2>{{ t('pub.invest.steps') }}</h2>
+      <ol class="pub-steps" style="margin: 1rem 0 2rem">
+        @for (step of g.companySteps; track step) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+
+      <h2>{{ t('pub.invest.faq') }}</h2>
+      <div class="pub-accordion" style="margin-top: 1rem">
+        @for (item of g.faq; track item.q; let i = $index) {
+          <div>
+            <button type="button" (click)="toggleFaq(i)">
+              <app-icon name="help-circle" [size]="16" />
+              {{ item.q }}
+            </button>
+            @if (openFaq() === i) {
+              <dd>{{ item.a }}</dd>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+

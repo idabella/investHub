@@ -1,0 +1,257 @@
+.reg-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 100vh;
+  overflow: hidden;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Right form panel ── */
+.reg-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1.25rem 3rem;
+  background: var(--background);
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.reg-container {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fade-in 0.3s ease;
+}
+
+.reg-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: -0.5rem;
+}
+
+/* ── Back button ── */
+.reg-back {
+  align-self: flex-start;
+  gap: 0.4rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  padding: 0 0.25rem;
+  transition: color 0.15s ease;
+
+  &:hover { color: var(--foreground); }
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--muted-foreground) 6%, transparent);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+    transform: translateX(-2px);
+  }
+}
+
+/* ── Header ── */
+.reg-header {
+  &__step-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  &__title {
+    font-size: 1.65rem;
+    margin-bottom: 0.4rem;
+  }
+
+  &__subtitle {
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  &__role-tag {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    background: color-mix(in srgb, var(--gold) 14%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+    color: var(--premium-foreground);
+    border-radius: 0.35rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-left: 0.2rem;
+  }
+}
+
+/* ── Form ── */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* ── Section groups ── */
+.reg-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.1rem;
+  }
+}
+
+/* ── Two-column row ── */
+.reg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+
+  @media (max-width: 460px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Field ── */
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.req {
+  color: var(--destructive);
+  margin-left: 1px;
+}
+
+/* ── Input with icon ── */
+.input-icon {
+  position: relative;
+
+  &__glyph {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &__toggle {
+    position: absolute;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    padding: 0.15rem;
+    border-radius: 0.2rem;
+    transition: color 0.15s ease;
+
+    &:hover { color: var(--foreground); }
+  }
+
+  .input {
+    padding-left: 2.25rem;
+
+    &--padded-right {
+      padding-right: 2.25rem;
+    }
+  }
+}
+
+/* ── Input error state ── */
+.input--error {
+  border-color: var(--destructive) !important;
+
+  &:focus {
+    border-color: var(--destructive) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--destructive) 18%, transparent);
+  }
+}
+
+/* ── Error message ── */
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  color: var(--destructive);
+  animation: fade-in 0.15s ease;
+}
+
+/* ── Submit ── */
+.reg-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* ── Sign in ── */
+.reg-signin {
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  margin: 0;
+
+  &__link {
+    color: var(--primary);
+    font-weight: 600;
+    margin-left: 0.25rem;
+    transition: opacity 0.15s ease;
+
+    &:hover { opacity: 0.75; }
+  }
+}
+
+/* ── Spinner ── */
+.spinner {
+  animation: spin 0.7s linear infinite;
+}

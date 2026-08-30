@@ -1,0 +1,81 @@
+<div class="auth-page">
+  <app-auth-hero-panel />
+
+  <section class="auth-form-section">
+    <div class="card auth-card">
+      <div class="card__body">
+        <a routerLink="/" class="back-home-link">
+          <app-icon name="arrow-left" [size]="16"></app-icon>
+          <span>{{ t('auth.hero.back') }}</span>
+        </a>
+
+        <h2>{{ t('auth.login.title') }}</h2>
+        <p class="auth-card__intro">{{ t('auth.login.subtitle') }}</p>
+
+        <form (ngSubmit)="submit()" class="auth-form">
+          @if (error()) {
+            <div class="auth-alert" role="alert">
+              <app-icon name="circle-alert" [size]="16"></app-icon>
+              <span>{{ error() }}</span>
+            </div>
+          }
+          <label class="field-label" for="email">{{ t('auth.login.email') }}</label>
+          <div class="input-icon">
+            <app-icon name="mail" [size]="16" className="input-icon__glyph"></app-icon>
+            <input
+              id="email"
+              class="input"
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              [placeholder]="t('auth.login.email_placeholder')"
+              required
+            />
+          </div>
+
+          <label class="field-label" for="password">{{ t('auth.login.password') }}</label>
+          <div class="input-icon">
+            <app-icon name="lock" [size]="16" className="input-icon__glyph"></app-icon>
+            <input
+              id="password"
+              class="input"
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              [placeholder]="t('auth.login.password_placeholder')"
+              required
+            />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" [(ngModel)]="remember" name="remember" />
+            <span>{{ t('auth.login.remember') }}</span>
+          </label>
+
+          <button type="submit" class="btn btn--premium btn--lg auth-submit" [disabled]="loading()">
+            @if (loading()) {
+              <app-icon name="loader-2" [size]="16" className="spinner"></app-icon> {{ t('auth.login.submitting') }}
+            } @else {
+              {{ t('auth.login.submit') }}
+            }
+          </button>
+
+          <a routerLink="/forgot-password" class="auth-link">{{ t('auth.login.forgot') }}</a>
+
+          <div class="auth-divider" aria-hidden="true"><span>{{ t('auth.login.new_user') }}</span></div>
+          <a routerLink="/register" class="btn btn--outline btn--lg auth-register-link">
+            {{ t('auth.login.register_btn') }}
+          </a>
+
+          <p class="auth-demo">
+            Démo · mot de passe <code>demo2026</code><br />
+            Expert <code>mehdi&#64;mbs-counsel.tn</code> · Investisseur <code>investor&#64;demo.tn</code><br />
+            Partenaire <code>partner&#64;demo.tn</code> · Société <code>company&#64;demo.tn</code><br />
+            En attente <code>pending&#64;demo.tn</code> · Suspendu <code>suspended&#64;demo.tn</code>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+

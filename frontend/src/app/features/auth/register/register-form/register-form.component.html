@@ -1,0 +1,377 @@
+<div class="reg-page">
+  <!-- Left hero -->
+  <app-auth-hero-panel />
+
+  <!-- Form panel -->
+  <section class="reg-section">
+    <div class="reg-container">
+
+      <!-- Top navigation bar -->
+      <div class="reg-top-nav">
+        <button type="button" class="reg-back btn btn--ghost" (click)="goBack()">
+          <app-icon name="arrow-left" [size]="16" />
+          {{ t('auth.reg.prev_step') }}
+        </button>
+        <a routerLink="/" class="back-home-link">
+          <app-icon name="home" [size]="15" />
+          <span>{{ t('nav.home') }}</span>
+        </a>
+      </div>
+
+      <!-- Header -->
+      <div class="reg-header">
+        <div class="reg-header__step-badge">{{ t('auth.reg.step') }}</div>
+        <h2 class="reg-header__title">{{ t('auth.reg.title') }}</h2>
+        <p class="reg-header__subtitle">
+          {{ t('auth.reg.subtitle') }}
+          <span class="reg-header__role-tag">{{ roleLabel }}</span>
+        </p>
+        @if (apiError()) {
+          <p class="reg-header__subtitle" style="color: var(--status-danger-foreground)">{{ apiError() }}</p>
+        }
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="submit()" class="reg-form" novalidate>
+
+        <!-- Section: Personal Info -->
+        <div class="reg-section-group">
+          <h3 class="reg-section-group__title">{{ t('auth.reg.personal_info') }}</h3>
+
+
+          <div class="reg-row">
+            <!-- First Name -->
+            <div class="reg-field">
+              <label for="firstName" class="field-label">Prénom <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="user" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="firstName"
+                  formControlName="firstName"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('firstName', 'required') || hasError('firstName', 'minlength')"
+                  placeholder="Ahmed"
+                  autocomplete="given-name"
+                />
+              </div>
+              @if (hasError('firstName', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Le prénom est obligatoire</span>
+              } @else if (hasError('firstName', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+
+            <!-- Last Name -->
+            <div class="reg-field">
+              <label for="lastName" class="field-label">Nom <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="user" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="lastName"
+                  formControlName="lastName"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('lastName', 'required') || hasError('lastName', 'minlength')"
+                  placeholder="Ben Ali"
+                  autocomplete="family-name"
+                />
+              </div>
+              @if (hasError('lastName', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Le nom est obligatoire</span>
+              } @else if (hasError('lastName', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="reg-field">
+            <label for="email" class="field-label">Adresse e-mail <span class="req">*</span></label>
+            <div class="input-icon">
+              <app-icon name="mail" [size]="15" className="input-icon__glyph" />
+              <input
+                id="email"
+                formControlName="email"
+                type="email"
+                class="input"
+                [class.input--error]="hasError('email', 'required') || hasError('email', 'email')"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+            @if (hasError('email', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> L’e-mail est obligatoire</span>
+            } @else if (hasError('email', 'email')) {
+              <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Saisissez une adresse e-mail valide</span>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="reg-field">
+            <label for="password" class="field-label">Mot de passe <span class="req">*</span></label>
+            <div class="input-icon">
+              <app-icon name="lock" [size]="15" className="input-icon__glyph" />
+              <input
+                id="password"
+                formControlName="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                class="input input--padded-right"
+                [class.input--error]="hasError('password', 'required') || hasError('password', 'minlength')"
+                placeholder="8 caractères minimum"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="input-icon__toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              >
+                <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="15" />
+              </button>
+            </div>
+            @if (hasError('password', 'required')) {
+              <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Le mot de passe est obligatoire</span>
+            } @else if (hasError('password', 'minlength')) {
+              <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 8 caractères</span>
+            }
+            @if (form.get('password')?.value) {
+              <app-password-strength [strength]="passwordStrength()" />
+            }
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="reg-field">
+            <label for="confirmPassword" class="field-label">Confirmation du mot de passe <span class="req">*</span></label>
+            <div class="input-icon">
+              <app-icon name="lock" [size]="15" className="input-icon__glyph" />
+              <input
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                [type]="showConfirm() ? 'text' : 'password'"
+                class="input input--padded-right"
+                [class.input--error]="hasError('confirmPassword', 'required') || hasFormError('passwordMismatch')"
+                placeholder="Confirmez le mot de passe"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="input-icon__toggle"
+                (click)="toggleConfirm()"
+                [attr.aria-label]="showConfirm() ? 'Masquer la confirmation' : 'Afficher la confirmation'"
+              >
+                <app-icon [name]="showConfirm() ? 'eye-off' : 'eye'" [size]="15" />
+              </button>
+            </div>
+            @if (hasError('confirmPassword', 'required')) {
+              <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Confirmez votre mot de passe</span>
+            } @else if (hasFormError('passwordMismatch') && isTouched('confirmPassword')) {
+              <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Les mots de passe ne correspondent pas</span>
+            }
+          </div>
+        </div>
+
+        <!-- Section: Role-specific fields -->
+        <div class="reg-section-group">
+          <h3 class="reg-section-group__title">Détails du profil</h3>
+
+          <!-- INVESTOR FIELDS -->
+          @if (isInvestor) {
+            <div class="reg-field">
+              <label class="field-label">Pays <span class="req">*</span></label>
+              <app-country-select formControlName="country" />
+              @if (hasError('country', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Sélectionnez un pays</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label class="field-label">Secteurs d’intérêt <span class="req">*</span></label>
+              <app-sector-select formControlName="interestedSectors" />
+              @if (hasError('interestedSectors', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Sélectionnez au moins un secteur</span>
+              }
+            </div>
+          }
+
+          <!-- EXPERT FIELDS -->
+          @if (isExpert) {
+            <div class="reg-field">
+              <label class="field-label">Pays <span class="req">*</span></label>
+              <app-country-select formControlName="country" />
+              @if (hasError('country', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Sélectionnez un pays</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label for="speciality" class="field-label">Spécialité <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="briefcase" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="speciality"
+                  formControlName="speciality"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('speciality', 'required') || hasError('speciality', 'minlength')"
+                  placeholder="Ex. Conseil financier"
+                />
+              </div>
+              @if (hasError('speciality', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> La spécialité est obligatoire</span>
+              } @else if (hasError('speciality', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label for="region" class="field-label">Région <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="map-pin" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="region"
+                  formControlName="region"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('region', 'required') || hasError('region', 'minlength')"
+                  placeholder="Ex. Tunis"
+                />
+              </div>
+              @if (hasError('region', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> La région est obligatoire</span>
+              } @else if (hasError('region', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+          }
+
+          <!-- LOCAL PARTNER FIELDS -->
+          @if (isLocalPartner) {
+            <div class="reg-field">
+              <label for="companyName" class="field-label">Nom de l’entreprise <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="building-2" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="companyName"
+                  formControlName="companyName"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('companyName', 'required') || hasError('companyName', 'minlength')"
+                  placeholder="Nom de votre entreprise"
+                />
+              </div>
+              @if (hasError('companyName', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Le nom de l’entreprise est obligatoire</span>
+              } @else if (hasError('companyName', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label for="region-lp" class="field-label">Région <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="map-pin" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="region-lp"
+                  formControlName="region"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('region', 'required') || hasError('region', 'minlength')"
+                  placeholder="Ex. Sfax"
+                />
+              </div>
+              @if (hasError('region', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> La région est obligatoire</span>
+              } @else if (hasError('region', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label class="field-label">Secteur d’activité <span class="req">*</span></label>
+              <app-sector-select formControlName="businessSector" [multiple]="false" />
+              @if (hasError('businessSector', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Sélectionnez un secteur</span>
+              }
+            </div>
+          }
+
+          <!-- INTERNATIONAL COMPANY FIELDS -->
+          @if (isInternationalCompany) {
+            <div class="reg-field">
+              <label for="companyName-ic" class="field-label">Nom de l’entreprise <span class="req">*</span></label>
+              <div class="input-icon">
+                <app-icon name="building-2" [size]="15" className="input-icon__glyph" />
+                <input
+                  id="companyName-ic"
+                  formControlName="companyName"
+                  type="text"
+                  class="input"
+                  [class.input--error]="hasError('companyName', 'required') || hasError('companyName', 'minlength')"
+                  placeholder="Nom de votre entreprise"
+                />
+              </div>
+              @if (hasError('companyName', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Le nom de l’entreprise est obligatoire</span>
+              } @else if (hasError('companyName', 'minlength')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Minimum 2 caractères</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label class="field-label">Pays <span class="req">*</span></label>
+              <app-country-select formControlName="country" />
+              @if (hasError('country', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Sélectionnez un pays</span>
+              }
+            </div>
+
+            <div class="reg-field">
+              <label class="field-label">Secteur d’activité <span class="req">*</span></label>
+              <app-sector-select formControlName="businessSector" [multiple]="false" />
+              @if (hasError('businessSector', 'required')) {
+                <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Sélectionnez un secteur</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Terms -->
+        <div class="reg-field">
+          <app-terms-checkbox formControlName="terms" />
+          @if (hasError('terms', 'required')) {
+            <span class="field-error"><app-icon name="circle-alert" [size]="12" /> Vous devez accepter les CGU pour continuer</span>
+          }
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="btn btn--premium btn--lg reg-submit"
+          [disabled]="loading()"
+        >
+          @if (loading()) {
+            <app-icon name="loader-2" [size]="16" className="spinner" />
+            Création du compte…
+          } @else {
+            Créer le compte
+          }
+        </button>
+
+        <p class="reg-signin">
+          Vous avez déjà un compte ?
+          <a routerLink="/auth" class="reg-signin__link">Se connecter</a>
+        </p>
+      </form>
+    </div>
+  </section>
+</div>
+
+@if (showSuccess()) {
+  <app-success-dialog
+    [title]="successPending() ? 'Demande envoyée' : 'Compte créé'"
+    [message]="successMessage()"
+    [cta]="successPending() ? 'Retour à l’accueil' : 'Se connecter'"
+    (onContinue)="onSuccessContinue()"
+  />
+}

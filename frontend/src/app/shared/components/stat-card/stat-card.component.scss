@@ -1,0 +1,174 @@
+/* ─── Keyframes ─────────────────────────────────────────────────── */
+@keyframes stat-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(130%)  skewX(-18deg); }
+}
+
+/* ─── Base card ─────────────────────────────────────────────────── */
+.stat-card {
+  background-color: var(--stat-card-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92' viewBox='0 0 80 92'%3E%3Cpath d='M40 4 L76 24 L76 68 L40 88 L4 68 L4 24 Z' fill='none' stroke='%23495a80' stroke-width='1.0' stroke-opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 80px 92px;
+  border: 1px solid var(--stat-card-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+
+  /* Layered shadow — base stays identical on hover */
+  box-shadow:
+    0 1px 3px rgb(64 69 74 / 0.07),
+    0 4px 12px rgb(64 69 74 / 0.05);
+
+  /* Smooth border + glow transition — identical on every card */
+  transition:
+    border-color 0.25s ease,
+    box-shadow   0.25s ease;
+
+  /* Entry animation — parent supplies --card-index for stagger */
+  animation: stat-card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--card-index, 0) * 80ms);
+
+  /* ── Shimmer sweep overlay ─────────────────────────────────────
+     ::before is a wide diagonal band of translucent gold/white that
+     slides through the card once whenever the user hovers.
+     It starts fully off-screen to the left and is driven by a
+     @keyframes animation triggered on :hover.
+  ────────────────────────────────────────────────────────────── */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Band is wider than the card so the sweep reads as a smooth light ray */
+    width: 55%;
+    /* Diagonal gold-to-white-to-gold highlight band */
+    background: linear-gradient(
+      105deg,
+      transparent                                    0%,
+      color-mix(in srgb, #E7C27A 10%, transparent) 30%,
+      color-mix(in srgb, #ffffff 22%, transparent) 50%,
+      color-mix(in srgb, #E7C27A 10%, transparent) 70%,
+      transparent                                  100%
+    );
+    /* Sit above the card content visually but below pointer events */
+    pointer-events: none;
+    border-radius: var(--radius);
+    /* Parked off-screen left; animation will fire on hover */
+    transform: translateX(-130%) skewX(-18deg);
+    /* No animation by default */
+    animation: none;
+  }
+
+  /* ── Top-edge accent line — always navy, same on every card ────── */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transform-origin: left;
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition:
+      opacity  0.25s ease,
+      transform 0.25s ease;
+  }
+
+  /* ── Hover state — card stays perfectly still ─────────────────── */
+  &:hover {
+    /* Unified navy border + soft navy glow — identical on every card */
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--stat-card-border));
+    box-shadow:
+      0 1px 3px  rgb(64 69 74 / 0.07),
+      0 4px 12px rgb(64 69 74 / 0.05),
+      0 0  0 3px color-mix(in srgb, var(--primary) 12%, transparent);
+
+    /* Fire the shimmer once: 0.9 s ease-in-out, does not repeat */
+    &::before {
+      animation: shimmer-sweep 0.9s ease-in-out 1 forwards;
+    }
+
+    /* Reveal navy accent line */
+    &::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  /* ── Focus ring — navy, consistent with hover glow ─────────────── */
+  &:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--stat-card-border));
+    box-shadow:
+      0 1px 3px  rgb(64 69 74 / 0.07),
+      0 4px 12px rgb(64 69 74 / 0.05),
+      0 0  0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+
+
+  /* ─── Inner elements ───────────────────────────────────────────── */
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  &__label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.45rem;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+  }
+
+  &__value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    /* Prevent layout shift while counter animates */
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__delta {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    &.up {
+      color: var(--status-success-foreground);
+    }
+
+    &.down {
+      color: var(--status-danger-foreground);
+    }
+  }
+}

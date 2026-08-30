@@ -1,0 +1,29 @@
+<div class="pub">
+  <header class="pub-hero">
+    <div class="pub-wrap">
+      <a routerLink="/evenements" class="pub-muted" style="color: #e7c27a">← Tous les événements</a>
+      @if (event(); as e) {
+        <h1>{{ e.title }}</h1>
+        <p>{{ e.summary }}</p>
+      }
+    </div>
+  </header>
+
+  @if (event(); as e) {
+    <div class="pub-wrap">
+      <article class="pub-card">
+        <div class="pub-card__body">
+          <div class="pub-meta">
+            <span><app-icon name="calendar" [size]="15" /> {{ e.date }} à {{ e.time }}</span>
+            <span><app-icon name="map-pin" [size]="15" /> {{ e.location }}</span>
+            <span><app-icon name="users" [size]="15" /> {{ e.capacity }} places</span>
+          </div>
+          <p class="pub-muted">{{ e.description }}</p>
+          <button type="button" class="btn btn--premium" (click)="register()" [disabled]="loading()">
+            S'inscrire
+          </button>
+        </div>
+      </article>
+    </div>
+  }
+</div>

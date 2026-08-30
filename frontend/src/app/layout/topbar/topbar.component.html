@@ -1,0 +1,119 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <button type="button" class="topbar__trigger" (click)="toggleSidebar(sidebar)" aria-label="Basculer le menu">
+      <app-icon name="menu" [size]="18"></app-icon>
+    </button>
+    <div class="topbar__search">
+      <app-icon name="search" [size]="16"></app-icon>
+      <input type="search" [placeholder]="t('topbar.search_placeholder')" aria-label="Recherche globale" />
+    </div>
+  </div>
+
+  <div class="topbar__right">
+    <!-- Language Selector -->
+    <div class="topbar__lang" style="display: flex; gap: 0.25rem; background: rgba(255,255,255,0.06); padding: 0.2rem 0.4rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);">
+      <button
+        type="button"
+        class="btn btn--sm"
+        style="padding: 0.15rem 0.45rem; font-size: 0.75rem; border-radius: 0.35rem;"
+        [class.btn--premium]="i18n.lang() === 'fr'"
+        [class.btn--ghost]="i18n.lang() !== 'fr'"
+        (click)="setLang('fr')"
+      >FR</button>
+      <button
+        type="button"
+        class="btn btn--sm"
+        style="padding: 0.15rem 0.45rem; font-size: 0.75rem; border-radius: 0.35rem;"
+        [class.btn--premium]="i18n.lang() === 'en'"
+        [class.btn--ghost]="i18n.lang() !== 'en'"
+        (click)="setLang('en')"
+      >EN</button>
+      <button
+        type="button"
+        class="btn btn--sm"
+        style="padding: 0.15rem 0.45rem; font-size: 0.75rem; border-radius: 0.35rem;"
+        [class.btn--premium]="i18n.lang() === 'ar'"
+        [class.btn--ghost]="i18n.lang() !== 'ar'"
+        (click)="setLang('ar')"
+      >عربي</button>
+    </div>
+
+    <div class="topbar__notif-wrap" #notifWrap>
+      <button type="button" class="topbar__icon-btn" (click)="toggleNotif()" aria-label="Notifications" [attr.aria-expanded]="notifOpen">
+        <app-icon name="bell" [size]="18"></app-icon>
+        @if (notificationService.unreadCount() > 0) {
+          <span class="topbar__badge">{{ notificationService.unreadCount() }}</span>
+        }
+      </button>
+      @if (notifOpen) {
+        <div class="topbar__dropdown">
+          <div class="topbar__dropdown-header">
+            <span>{{ t('topbar.notifications') }}</span>
+            <button type="button" class="topbar__link-btn" (click)="markAllRead()">{{ t('topbar.mark_all_read') }}</button>
+          </div>
+          @for (n of notificationService.notifications(); track n.id) {
+            <button
+              type="button"
+              class="topbar__notif-item"
+              [class.unread]="n.unread"
+              [class.topbar__notif-item--premium]="n.kind === 'product'"
+              (click)="openNotification(n)"
+              [attr.aria-label]="n.title + ' — ' + n.body"
+            >
+              @if (n.kind === 'product') {
+                <span class="topbar__notif-premium-badge" aria-hidden="true">
+                  <app-icon name="crown" [size]="12"></app-icon>
+                </span>
+              } @else {
+                <span class="topbar__notif-kind-dot topbar__notif-kind-dot--{{ n.kind }}" aria-hidden="true"></span>
+              }
+              <div class="topbar__notif-content">
+                <strong>{{ n.title }}</strong>
+                <p>{{ n.body }}</p>
+                <small>{{ n.at }}</small>
+              </div>
+              @if (n.unread) {
+                <span class="topbar__notif-unread-dot" aria-hidden="true"></span>
+              }
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="topbar__avatar-wrap">
+      <button type="button" class="topbar__avatar" (click)="toggleAvatar()" aria-label="Menu utilisateur">MB</button>
+      @if (avatarOpen) {
+        <div class="topbar__dropdown topbar__dropdown--avatar">
+          <div class="topbar__avatar-info">
+            <strong>Mehdi Ben Salah</strong>
+            <span>Avocat fiscaliste</span>
+          </div>
+          <a routerLink="/profile" (click)="closePanels()">{{ t('sidebar.profile') }}</a>
+          <a routerLink="/settings" (click)="closePanels()">{{ t('sidebar.settings') }}</a>
+          <a routerLink="/premium" class="topbar__premium-link" (click)="closePanels()">
+            <app-icon name="crown" [size]="16" className="topbar__premium-link-icon"></app-icon>
+            {{ t('sidebar.premium') }}
+          </a>
+          <button type="button" (click)="openLogoutConfirm()">{{ t('sidebar.logout') }}</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
+
+@if (confirmOpen) {
+  <div class="dialog-backdrop" (click)="cancelLogout()">
+    <div class="dialog" role="dialog" (click)="$event.stopPropagation()">
+      <h2>{{ t('topbar.confirm_logout_title') }}</h2>
+      <p>{{ t('topbar.confirm_logout_text') }}</p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--outline" (click)="cancelLogout()">{{ t('topbar.cancel') }}</button>
+        <button type="button" class="btn btn--destructive" (click)="confirmLogout()">{{ t('topbar.logout_btn') }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<app-sidebar #sidebar></app-sidebar>
+

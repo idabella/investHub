@@ -1,0 +1,667 @@
+<!-- ══════════════════════════════════════════════════════════════
+     TUNISIA INVEST — LANDING PAGE
+     Complete Investment Ecosystem Platform
+══════════════════════════════════════════════════════════════ -->
+<div class="landing">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       1. HERO
+  ════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Background layers -->
+    <div class="hero__hex-grid" aria-hidden="true"></div>
+    <div class="hero__noise" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--tr" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--bl" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--center" aria-hidden="true"></div>
+
+    <div class="hero__inner container">
+      <!-- Text side -->
+      <div class="hero__content">
+        <!-- Eyebrow -->
+        <div class="hero__eyebrow">
+          <span class="hero__eyebrow-dot"></span>
+          <span>{{ i18n.t('landing.hero.eyebrow') }}</span>
+        </div>
+
+        <h1 class="hero__title">
+          {{ i18n.t('landing.hero.title.1') }}
+          <span class="hero__title-accent">
+            {{ i18n.t('landing.hero.title.2') }}
+            <svg class="hero__title-underline" viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 8 Q65 2 130 8 Q195 14 258 8" stroke="#E7C27A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+          {{ i18n.t('landing.hero.title.3') }}
+        </h1>
+
+        <p class="hero__desc">
+          {{ i18n.t('landing.hero.desc') }}
+        </p>
+
+        <!-- Feature pills -->
+        <div class="hero__feature-pills">
+          <span class="hero__pill">
+            <app-icon name="briefcase" [size]="13" />
+            {{ i18n.t('landing.hero.pill.1') }}
+          </span>
+          <span class="hero__pill">
+            <app-icon name="award" [size]="13" />
+            {{ i18n.t('landing.hero.pill.2') }}
+          </span>
+          <span class="hero__pill">
+            <app-icon name="calendar" [size]="13" />
+            {{ i18n.t('landing.hero.pill.3') }}
+          </span>
+          <span class="hero__pill">
+            <app-icon name="handshake" [size]="13" />
+            {{ i18n.t('landing.hero.pill.4') }}
+          </span>
+          <span class="hero__pill">
+            <app-icon name="newspaper" [size]="13" />
+            {{ i18n.t('landing.hero.pill.5') }}
+          </span>
+          <span class="hero__pill">
+            <app-icon name="users" [size]="13" />
+            {{ i18n.t('landing.hero.pill.6') }}
+          </span>
+        </div>
+
+        <div class="hero__ctas">
+          <a routerLink="/register" class="hero__cta-primary">
+            <app-icon name="user-plus" [size]="18" />
+            {{ i18n.t('landing.hero.cta.register') }}
+          </a>
+          <a href="#opportunities" class="hero__cta-secondary">
+            <app-icon name="compass" [size]="18" />
+            {{ i18n.t('landing.hero.cta.discover') }}
+          </a>
+        </div>
+
+        <!-- Trust row -->
+        <div class="hero__trust">
+          <div class="hero__trust-item">
+            <app-icon name="shield-check" [size]="14" />
+            <span>{{ i18n.t('landing.hero.trust.1') }}</span>
+          </div>
+          <div class="hero__trust-separator" aria-hidden="true"></div>
+          <div class="hero__trust-item">
+            <app-icon name="lock" [size]="14" />
+            <span>{{ i18n.t('landing.hero.trust.2') }}</span>
+          </div>
+          <div class="hero__trust-separator" aria-hidden="true"></div>
+          <div class="hero__trust-item">
+            <app-icon name="check-circle" [size]="14" />
+            <span>{{ i18n.t('landing.hero.trust.3') }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform preview illustration -->
+      <div class="hero__visual" aria-hidden="true">
+
+        <!-- Main platform dashboard card -->
+        <div class="hero__card hero__card--main">
+          <div class="hero__card-header">
+            <div class="hero__card-dots">
+              <span class="hero__card-dot hero__card-dot--red"></span>
+              <span class="hero__card-dot hero__card-dot--yellow"></span>
+              <span class="hero__card-dot hero__card-dot--green"></span>
+            </div>
+            <span class="hero__card-label">{{ i18n.t('landing.hero.card.label') }}</span>
+          </div>
+
+          <!-- Mini tab bar -->
+          <div class="hero__card-tabs">
+            <span class="hero__card-tab hero__card-tab--active">{{ i18n.t('landing.hero.tab.1') }}</span>
+            <span class="hero__card-tab">{{ i18n.t('landing.hero.tab.2') }}</span>
+            <span class="hero__card-tab">{{ i18n.t('landing.hero.tab.3') }}</span>
+            <span class="hero__card-tab">{{ i18n.t('landing.hero.tab.4') }}</span>
+          </div>
+
+          <!-- KPI row -->
+          <div class="hero__card-kpi-row">
+            <div class="hero__card-kpi">
+              <span class="hero__card-kpi-val hero__card-kpi-val--gold">12</span>
+              <span class="hero__card-kpi-label">{{ i18n.t('landing.hero.kpi.1') }}</span>
+            </div>
+            <div class="hero__card-kpi">
+              <span class="hero__card-kpi-val hero__card-kpi-val--green">3</span>
+              <span class="hero__card-kpi-label">{{ i18n.t('landing.hero.kpi.2') }}</span>
+            </div>
+            <div class="hero__card-kpi">
+              <span class="hero__card-kpi-val">2</span>
+              <span class="hero__card-kpi-label">{{ i18n.t('landing.hero.kpi.3') }}</span>
+            </div>
+          </div>
+
+          <!-- Consultation cards mini -->
+          <div class="hero__platform-section-label">{{ i18n.t('landing.hero.recent') }}</div>
+          <div class="hero__consult-list">
+            <div class="hero__consult-item">
+              <div class="hero__consult-avatar hero__consult-avatar--blue">MK</div>
+              <div class="hero__consult-info">
+                <div class="hero__consult-name">Dr. Mehdi Karoui</div>
+                <div class="hero__consult-sub">{{ i18n.t('landing.hero.consult.sub.1') }}</div>
+              </div>
+              <span class="hero__consult-status hero__consult-status--confirmed">{{ i18n.t('landing.hero.status.confirmed') }}</span>
+            </div>
+            <div class="hero__consult-item">
+              <div class="hero__consult-avatar hero__consult-avatar--gold">SB</div>
+              <div class="hero__consult-info">
+                <div class="hero__consult-name">Sonia Ben Amor</div>
+                <div class="hero__consult-sub">{{ i18n.t('landing.hero.consult.sub.2') }}</div>
+              </div>
+              <span class="hero__consult-status hero__consult-status--pending">{{ i18n.t('landing.hero.status.pending') }}</span>
+            </div>
+          </div>
+
+          <!-- Expert profiles mini -->
+          <div class="hero__platform-section-label">{{ i18n.t('landing.hero.experts') }}</div>
+          <div class="hero__experts-list">
+            <div class="hero__expert-item">
+              <div class="hero__consult-avatar hero__consult-avatar--blue">RB</div>
+              <div class="hero__consult-info">
+                <div class="hero__consult-name">Rania Bouazizi</div>
+                <div class="hero__consult-sub">{{ i18n.t('landing.hero.expert.sub.1') }}</div>
+              </div>
+              <button class="hero__expert-btn">{{ i18n.t('landing.hero.rdv') }}</button>
+            </div>
+            <div class="hero__expert-item">
+              <div class="hero__consult-avatar hero__consult-avatar--gold">AM</div>
+              <div class="hero__consult-info">
+                <div class="hero__consult-name">Anis Mansour</div>
+                <div class="hero__consult-sub">{{ i18n.t('landing.hero.expert.sub.2') }}</div>
+              </div>
+              <button class="hero__expert-btn">{{ i18n.t('landing.hero.rdv') }}</button>
+            </div>
+          </div>
+
+          <!-- Upcoming appointment mini -->
+          <div class="hero__platform-section-label" style="margin-top:0.85rem">{{ i18n.t('landing.hero.next') }}</div>
+          <div class="hero__appointment">
+            <div class="hero__appointment-icon">
+              <app-icon name="calendar" [size]="14" />
+            </div>
+            <div class="hero__consult-info">
+              <div class="hero__consult-name">Dr. Mehdi Karoui — Droit fiscal</div>
+              <div class="hero__consult-sub">{{ i18n.t('landing.hero.next.sub') }}</div>
+            </div>
+            <span class="hero__consult-status hero__consult-status--confirmed">{{ i18n.t('landing.hero.status.confirmed') }}</span>
+          </div>
+        </div>
+
+        <!-- Floating metric badges -->
+        <div class="hero__badge hero__badge--1">
+          <div class="hero__badge-icon">
+            <app-icon name="briefcase" [size]="16" />
+          </div>
+          <div>
+            <div class="hero__badge-title">{{ i18n.t('landing.hero.badge.1') }}</div>
+            <div class="hero__badge-val">2 500+</div>
+          </div>
+        </div>
+
+        <div class="hero__badge hero__badge--2">
+          <div class="hero__badge-icon hero__badge-icon--green">
+            <app-icon name="award" [size]="16" />
+          </div>
+          <div>
+            <div class="hero__badge-title">{{ i18n.t('landing.hero.badge.2') }}</div>
+            <div class="hero__badge-val">800+</div>
+          </div>
+        </div>
+
+        <div class="hero__badge hero__badge--3">
+          <div class="hero__badge-icon hero__badge-icon--gold">
+            <app-icon name="globe" [size]="16" />
+          </div>
+          <div>
+            <div class="hero__badge-title">{{ i18n.t('landing.hero.badge.3') }}</div>
+            <div class="hero__badge-val">40+</div>
+          </div>
+        </div>
+
+        <div class="hero__badge hero__badge--4">
+          <div class="hero__badge-icon">
+            <app-icon name="check-circle" [size]="16" />
+          </div>
+          <div>
+            <div class="hero__badge-title">{{ i18n.t('landing.hero.badge.4') }}</div>
+            <div class="hero__badge-val">98%</div>
+          </div>
+        </div>
+
+        <!-- Notification ping -->
+        <div class="hero__notification">
+          <div class="hero__notification-dot"></div>
+          <app-icon name="bell" [size]="14" />
+          <span>{{ i18n.t('landing.hero.notif') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="hero__scroll-cue">
+      <app-icon name="chevrons-down" [size]="20" />
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MARQUEE (Partner logos strip)
+  ════════════════════════════════════════════════════════════ -->
+  <div class="marquee-strip">
+    <div class="marquee-strip__inner container">
+      <span class="marquee-strip__label">{{ i18n.t('landing.marquee') }}</span>
+      <div class="marquee-strip__track-wrap">
+        <div class="marquee-strip__track">
+          <span class="marquee-item">BFPME</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">APII</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">{{ i18n.t('landing.partner.bt') }}</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">FIPA</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">STEG</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">ONTT</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">{{ i18n.t('landing.partner.min') }}</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">BCT</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">BFPME</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">APII</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">{{ i18n.t('landing.partner.bt') }}</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">FIPA</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">STEG</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">ONTT</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">{{ i18n.t('landing.partner.min') }}</span>
+          <span class="marquee-sep">·</span>
+          <span class="marquee-item">BCT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       2. KEY STATISTICS
+  ════════════════════════════════════════════════════════════ -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">{{ i18n.t('landing.stats.eyebrow') }}</div>
+        <h2 class="section-header__title">{{ i18n.t('landing.stats.title') }}</h2>
+        <p class="section-header__desc">{{ i18n.t('landing.stats.desc') }}</p>
+      </div>
+
+      <div class="stats__grid">
+        @for (stat of statCards; track stat.labelKey; let i = $index) {
+          <div
+            class="stat-card"
+            #counterEl
+            [attr.data-index]="i"
+          >
+            <div class="stat-card__icon-wrap" [style.background]="stat.color + '18'" [style.border-color]="stat.color + '35'">
+              <app-icon [name]="stat.icon" [size]="24" [style.color]="stat.color" />
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__value">
+                {{ displayValues[i].toLocaleString(i18n.locale()) }}{{ stat.suffix }}
+              </div>
+              <div class="stat-card__label">{{ t(stat.labelKey) }}</div>
+            </div>
+            <div class="stat-card__bar" [style.background]="stat.color + '22'">
+              <div class="stat-card__bar-fill" [style.background]="stat.color"></div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Extra metrics row -->
+      <div class="stats__extra-row">
+        <div class="stats__extra-item">
+          <span class="stats__extra-val">40+</span>
+          <span class="stats__extra-label">{{ i18n.t('landing.stats.extra.1') }}</span>
+        </div>
+        <div class="stats__extra-sep" aria-hidden="true"></div>
+        <div class="stats__extra-item">
+          <span class="stats__extra-val">98%</span>
+          <span class="stats__extra-label">{{ i18n.t('landing.stats.extra.2') }}</span>
+        </div>
+        <div class="stats__extra-sep" aria-hidden="true"></div>
+        <div class="stats__extra-item">
+          <span class="stats__extra-val">3 200+</span>
+          <span class="stats__extra-label">{{ i18n.t('landing.stats.extra.3') }}</span>
+        </div>
+        <div class="stats__extra-sep" aria-hidden="true"></div>
+        <div class="stats__extra-item">
+          <span class="stats__extra-val">6</span>
+          <span class="stats__extra-label">{{ i18n.t('landing.stats.extra.4') }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       3. USER TYPES — Quel est votre profil ?
+  ════════════════════════════════════════════════════════════ -->
+  <section class="user-types" id="user-types">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">{{ i18n.t('landing.users.eyebrow') }}</div>
+        <h2 class="section-header__title">{{ i18n.t('landing.users.title') }}</h2>
+        <p class="section-header__desc">{{ i18n.t('landing.users.desc') }}</p>
+      </div>
+
+      <div class="user-types__grid">
+        @for (type of userTypes(); track type.id) {
+          <a routerLink="/register" [queryParams]="{ role: type.id }" class="user-type-card">
+            <!-- Badge -->
+            <div class="user-type-card__badge" [style.color]="type.badgeColor" [style.border-color]="type.badgeColor + '40'" [style.background]="type.badgeColor + '14'">
+              {{ type.badge }}
+            </div>
+
+            <!-- Icon -->
+            <div class="user-type-card__icon-wrap">
+              <app-icon [name]="type.icon" [size]="28" />
+            </div>
+
+            <h3 class="user-type-card__title">{{ type.title }}</h3>
+            <p class="user-type-card__desc">{{ type.description }}</p>
+
+            <!-- Features list -->
+            <ul class="user-type-card__features">
+              @for (feat of type.features; track feat) {
+                <li class="user-type-card__feature">
+                  <app-icon name="check" [size]="12" />
+                  <span>{{ feat }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="user-type-card__cta">
+              <span>{{ i18n.t('landing.users.start') }}</span>
+              <app-icon name="arrow-right" [size]="15" />
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       4. HOW IT WORKS
+  ════════════════════════════════════════════════════════════ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">{{ i18n.t('landing.hiw.eyebrow') }}</div>
+        <h2 class="section-header__title">{{ i18n.t('landing.hiw.title') }}</h2>
+        <p class="section-header__desc">{{ i18n.t('landing.hiw.desc') }}</p>
+      </div>
+
+      <div class="hiw-grid">
+        @for (step of howItWorksSteps(); track step.step) {
+          <div class="hiw-card">
+            <div class="hiw-card__connector" aria-hidden="true"></div>
+            <div class="hiw-card__step-num" [style.color]="step.color" [style.border-color]="step.color + '35'" [style.background]="step.color + '12'">
+              {{ step.step.toString().padStart(2, '0') }}
+            </div>
+            <div class="hiw-card__icon-wrap" [style.background]="step.color + '14'" [style.border-color]="step.color + '30'">
+              <app-icon [name]="step.icon" [size]="24" [style.color]="step.color" />
+            </div>
+            <h3 class="hiw-card__title">{{ step.title }}</h3>
+            <p class="hiw-card__desc">{{ step.description }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="section-cta">
+        <a routerLink="/register" class="btn btn--lg hiw__cta-btn">
+          <app-icon name="user-plus" [size]="16" />
+          {{ i18n.t('landing.hiw.cta') }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       5. LATEST OPPORTUNITIES
+  ════════════════════════════════════════════════════════════ -->
+  <section class="opportunities" id="opportunities">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header section-header--left">
+          <div class="section-header__eyebrow">{{ i18n.t('landing.opp.eyebrow') }}</div>
+          <h2 class="section-header__title">{{ i18n.t('landing.opp.title') }}</h2>
+          <p class="section-header__desc">{{ i18n.t('landing.opp.desc') }}</p>
+        </div>
+        <a routerLink="/" fragment="opportunities" class="btn btn--outline section-header-row__cta">
+          {{ i18n.t('landing.opp.all') }}
+          <app-icon name="arrow-right" [size]="14" />
+        </a>
+      </div>
+
+      <div class="opp-grid">
+        @for (opp of opportunities(); track opp.id) {
+          <article class="opp-card">
+            <!-- Top row -->
+            <div class="opp-card__top">
+              <div class="opp-card__badges">
+                <span
+                  class="opp-badge"
+                  [style.background]="getBadgeColor(opp.badgeKey || opp.badge) + '18'"
+                  [style.color]="getBadgeColor(opp.badgeKey || opp.badge)"
+                  [style.border-color]="getBadgeColor(opp.badgeKey || opp.badge)"
+                >
+                  {{ opp.badge }}
+                </span>
+                <span class="opp-sector">
+                  <app-icon name="tag" [size]="11" />
+                  {{ opp.sector }}
+                </span>
+              </div>
+              <div class="opp-card__right-top">
+                <div class="opp-amount">{{ opp.amount }}</div>
+                <div class="opp-roi">{{ opp.roi }}</div>
+              </div>
+            </div>
+
+            <h3 class="opp-card__title">{{ opp.title }}</h3>
+            <p class="opp-card__desc">{{ opp.description }}</p>
+
+            <div class="opp-card__meta">
+              <span class="opp-meta-item">
+                <app-icon name="map-pin" [size]="13" />
+                {{ opp.country }}
+              </span>
+              <span class="opp-meta-item">
+                <app-icon name="calendar" [size]="13" />
+                {{ formatDate(opp.date) }}
+              </span>
+            </div>
+
+            <div class="opp-card__footer">
+              <a routerLink="/auth" class="opp-card__consult-btn">
+                <app-icon name="messages-square" [size]="13" />
+                {{ i18n.t('landing.opp.consult') }}
+              </a>
+              <button class="btn btn--sm opp-card__btn">
+                {{ i18n.t('landing.opp.details') }}
+                <app-icon name="arrow-right" [size]="13" />
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       6. LATEST ECONOMIC NEWS
+  ════════════════════════════════════════════════════════════ -->
+  <section class="news-section" id="news">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">{{ i18n.t('landing.news.eyebrow') }}</div>
+        <h2 class="section-header__title">{{ i18n.t('landing.news.title') }}</h2>
+        <p class="section-header__desc">{{ i18n.t('landing.news.desc') }}</p>
+      </div>
+
+      <div class="news-grid">
+        @for (item of news(); track item.id) {
+          <article class="news-card">
+            <div class="news-card__img-wrap">
+              <img [src]="item.img" [alt]="item.title" class="news-card__img" loading="lazy" />
+              <div class="news-card__img-overlay"></div>
+              <span class="news-card__category">{{ item.category }}</span>
+              <span class="news-card__read-time">
+                <app-icon name="clock" [size]="11" />
+                {{ item.readTime }}
+              </span>
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__date">
+                <app-icon name="calendar" [size]="13" />
+                {{ formatDate(item.date) }}
+              </div>
+              <h3 class="news-card__title">{{ item.title }}</h3>
+              <p class="news-card__summary">{{ item.summary }}</p>
+              <a class="news-card__link" [routerLink]="['/actualites', item.id]">
+                {{ i18n.t('landing.news.read') }}
+                <app-icon name="external-link" [size]="13" />
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="section-cta">
+        <a routerLink="/actualites" class="btn btn--outline btn--lg">
+          {{ i18n.t('landing.news.all') }}
+          <app-icon name="arrow-right" [size]="16" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       7. STRATEGIC SECTORS
+  ════════════════════════════════════════════════════════════ -->
+  <section class="sectors" id="sectors">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">{{ i18n.t('landing.sectors.eyebrow') }}</div>
+        <h2 class="section-header__title">{{ i18n.t('landing.sectors.title') }}</h2>
+        <p class="section-header__desc">{{ i18n.t('landing.sectors.desc') }}</p>
+      </div>
+
+      <div class="sectors-grid">
+        @for (sector of sectors(); track sector.id) {
+          <article class="sector-card">
+            <div class="sector-card__img-wrap">
+              <img [src]="sector.img" [alt]="sector.name" class="sector-card__img" loading="lazy" />
+              <div class="sector-card__overlay"></div>
+              <div class="sector-card__icon-badge" [style.background]="sector.color">
+                <app-icon [name]="sector.icon" [size]="16" />
+              </div>
+              <div class="sector-card__count">{{ i18n.t('landing.sectors.projects', { n: sector.projectCount }) }}</div>
+            </div>
+            <div class="sector-card__body">
+              <h3 class="sector-card__title">{{ sector.name }}</h3>
+              <p class="sector-card__desc">{{ sector.description }}</p>
+              <a class="sector-card__explore" [routerLink]="['/secteurs', sector.slug]" [style.color]="sector.color">
+                {{ i18n.t('landing.sectors.explore') }} <app-icon name="chevron-right" [size]="14" />
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       8. WHY INVEST IN TUNISIA
+  ════════════════════════════════════════════════════════════ -->
+  <section class="why-tunisia" id="why-tunisia">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">{{ i18n.t('landing.why.eyebrow') }}</div>
+        <h2 class="section-header__title">{{ i18n.t('landing.why.title') }}</h2>
+        <p class="section-header__desc">{{ i18n.t('landing.why.desc') }}</p>
+      </div>
+
+      <div class="why-grid">
+        @for (card of whyCards(); track card.title; let i = $index) {
+          <div class="why-card">
+            <div class="why-card__num">{{ (i + 1).toString().padStart(2, '0') }}</div>
+            <div class="why-card__header">
+              <div class="why-card__icon-wrap">
+                <app-icon [name]="card.icon" [size]="22" />
+              </div>
+              @if (card.stat) {
+                <div class="why-card__stat">{{ card.stat }}</div>
+              }
+            </div>
+            <h3 class="why-card__title">{{ card.title }}</h3>
+            <p class="why-card__desc">{{ card.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       9. FINAL CALL TO ACTION
+  ════════════════════════════════════════════════════════════ -->
+  <section class="cta-section" id="cta">
+    <div class="cta-section__hex-grid" aria-hidden="true"></div>
+    <div class="cta-section__glow cta-section__glow--left" aria-hidden="true"></div>
+    <div class="cta-section__glow cta-section__glow--right" aria-hidden="true"></div>
+    <div class="cta-section__glow cta-section__glow--center" aria-hidden="true"></div>
+
+    <div class="container cta-section__inner">
+      <div class="cta-section__badge">
+        <app-icon name="sparkles" [size]="14" />
+        {{ i18n.t('landing.cta.badge') }}
+      </div>
+
+      <h2 class="cta-section__title">{{ i18n.t('landing.cta.title') }}</h2>
+
+      <p class="cta-section__desc">
+        {{ i18n.t('landing.cta.desc') }}
+      </p>
+
+      <div class="cta-section__actions">
+        <a routerLink="/register" class="cta-section__btn-primary">
+          <app-icon name="user-plus" [size]="18" />
+          {{ i18n.t('landing.cta.register') }}
+        </a>
+        <a href="#opportunities" class="cta-section__btn-secondary">
+          <app-icon name="compass" [size]="18" />
+          {{ i18n.t('landing.cta.explore') }}
+        </a>
+      </div>
+
+      <!-- Trust row -->
+      <div class="cta-section__trust">
+        <span><app-icon name="shield-check" [size]="15" /> {{ i18n.t('landing.cta.ssl') }}</span>
+        <span class="cta-section__trust-sep" aria-hidden="true">·</span>
+        <span><app-icon name="users" [size]="15" /> {{ i18n.t('landing.cta.members') }}</span>
+        <span class="cta-section__trust-sep" aria-hidden="true">·</span>
+        <span><app-icon name="check-circle" [size]="15" /> {{ i18n.t('landing.cta.free') }}</span>
+        <span class="cta-section__trust-sep" aria-hidden="true">·</span>
+        <span><app-icon name="globe" [size]="15" /> {{ i18n.t('landing.cta.countries') }}</span>
+      </div>
+    </div>
+  </section>
+
+</div>

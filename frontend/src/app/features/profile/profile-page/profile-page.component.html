@@ -1,0 +1,128 @@
+<app-page-header title="Mon profil" subtitle="Gérez votre identité professionnelle et prévisualisez votre carte publique"></app-page-header>
+
+<div class="tabs">
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'edit'" (click)="setTab('edit')">Modifier le profil</button>
+  <button type="button" class="tabs__tab" [class.tabs__tab--active]="tab() === 'preview'" (click)="setTab('preview')">Aperçu public</button>
+</div>
+
+@if (form(); as f) {
+  @if (tab() === 'edit') {
+    <div class="profile-edit">
+      <section class="card avatar-card">
+        <div class="avatar-card__content">
+          <div class="avatar-card__avatar">
+            {{ initials() }}
+            <button type="button" class="avatar-card__camera" aria-label="Modifier la photo">
+              <app-icon name="camera" [size]="14"></app-icon>
+            </button>
+          </div>
+          <div>
+            <h2>{{ f.firstName }} {{ f.lastName }}</h2>
+            <p>{{ f.title }}</p>
+            <div class="badges">
+              @if (f.verified) {
+                <span class="badge-verified"><app-icon name="badge-check" [size]="14"></app-icon> Expert vérifié</span>
+              }
+              <span class="badge-rating"><app-icon name="star" [size]="14"></app-icon> {{ f.rating }}/5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header"><h2 class="card__title">Identité et profession</h2></div>
+        <div class="card__body form-grid">
+          <app-field-wrapper label="Prénom"><input class="input" [ngModel]="f.firstName" (ngModelChange)="updateField('firstName', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="Nom"><input class="input" [ngModel]="f.lastName" (ngModelChange)="updateField('lastName', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="Titre professionnel"><input class="input" [ngModel]="f.title" (ngModelChange)="updateField('title', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="Spécialisation"><input class="input" [ngModel]="f.specialization" (ngModelChange)="updateField('specialization', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="Pays"><input class="input" [ngModel]="f.country" (ngModelChange)="updateField('country', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="Années d'expérience"><input class="input" type="number" [ngModel]="f.yearsExperience" (ngModelChange)="updateField('yearsExperience', +$event)" /></app-field-wrapper>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header"><h2 class="card__title">Biographie professionnelle</h2></div>
+        <div class="card__body form-grid">
+          <app-field-wrapper label="Biographie" class="full-width">
+            <textarea class="textarea" [ngModel]="f.bio" (ngModelChange)="updateField('bio', $event)"></textarea>
+          </app-field-wrapper>
+          <app-field-wrapper label="Langues (séparées par des virgules)"><input class="input" [ngModel]="f.languages" (ngModelChange)="updateField('languages', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="Site web"><input class="input" [ngModel]="f.website" (ngModelChange)="updateField('website', $event)" /></app-field-wrapper>
+          <app-field-wrapper label="LinkedIn"><input class="input" [ngModel]="f.linkedin" (ngModelChange)="updateField('linkedin', $event)" /></app-field-wrapper>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header"><h2 class="card__title">Tarification</h2></div>
+        <div class="card__body form-grid">
+          <app-field-wrapper label="Consultation (€ / séance)"><input class="input" type="number" [ngModel]="f.consultationPrice" (ngModelChange)="updateField('consultationPrice', +$event)" /></app-field-wrapper>
+          <app-field-wrapper label="Abonnement (€ / mois)"><input class="input" type="number" [ngModel]="f.subscriptionPrice" (ngModelChange)="updateField('subscriptionPrice', +$event)" /></app-field-wrapper>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <div>
+          @if (saveStatus() === 'saved') {
+            <span class="save-status-badge">
+              <app-icon name="check" [size]="15"></app-icon>
+              {{ t('set.saved') }}
+            </span>
+          } @else if (saveStatus() === 'saving') {
+            <span class="save-status-badge save-status-badge--saving">
+              <app-icon name="loader-2" [size]="15" className="spinner"></app-icon>
+              {{ t('set.saving') }}
+            </span>
+          } @else if (saveStatus() === 'unsaved') {
+            <span class="save-status-badge save-status-badge--unsaved">
+              <app-icon name="circle-alert" [size]="15"></app-icon>
+              {{ t('set.unsaved_changes') }}
+            </span>
+          }
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+          <button type="button" class="btn btn--outline" (click)="cancel()">{{ t('topbar.cancel') }}</button>
+          <button type="button" class="btn btn--premium" [disabled]="saving() || !hasUnsavedChanges()" (click)="save()">
+            @if (saving()) {
+              <app-icon name="loader-2" [size]="16" className="spinner"></app-icon>
+              {{ t('set.saving') }}
+            } @else {
+              <app-icon name="check" [size]="16"></app-icon>
+              {{ t('set.save_btn') }}
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+
+  } @else {
+    <div class="preview-card">
+      <div class="preview-card__hero">
+        <div class="preview-card__avatar-anon">EX</div>
+        <div>
+          <h2>Expert vérifié</h2>
+          <p>{{ f.specialization }}</p>
+          <span class="badge-verified"><app-icon name="badge-check" [size]="14"></app-icon> Expert vérifié</span>
+        </div>
+      </div>
+      <div class="preview-card__body">
+        <div class="preview-card__main">
+          <h3>À propos</h3>
+          <p>{{ f.bio }}</p>
+          <div class="tags">
+            @for (tag of f.expertiseTags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+        </div>
+        <aside class="preview-card__pricing">
+          <h3>Tarifs</h3>
+          <div class="price-row"><span>Consultation</span><strong>{{ f.consultationPrice | currencyFormat }}</strong></div>
+          <div class="price-row"><span>Abonnement mensuel</span><strong>{{ f.subscriptionPrice | currencyFormat }}</strong></div>
+          <button type="button" class="btn btn--premium" style="width:100%;margin-top:1rem">Demander une consultation</button>
+        </aside>
+      </div>
+    </div>
+  }
+}

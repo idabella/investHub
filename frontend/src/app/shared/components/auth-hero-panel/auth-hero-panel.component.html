@@ -1,0 +1,46 @@
+<section class="auth-hero" aria-hidden="true">
+
+  <!-- Top back to home link -->
+  <a routerLink="/" class="auth-hero__home-link">
+    <app-icon name="arrow-left" [size]="16"></app-icon>
+    <span>{{ t('auth.hero.back') }}</span>
+  </a>
+
+  <!-- Brand lockup -->
+  <a routerLink="/" class="auth-hero__brand-link">
+    <div class="auth-hero__brand">
+      <img src="/logoicon.png" alt="" class="auth-hero__brand-icon" />
+      <div class="auth-hero__brand-text">
+        <span class="auth-hero__brand-name">Tunisia <span class="auth-hero__brand-accent">Invest</span></span>
+        <span class="auth-hero__brand-tagline">{{ t('auth.hero.tagline') }}</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- Gold accent rule -->
+  <div class="auth-hero__accent-line"></div>
+
+  <!-- Tagline -->
+  <p class="auth-hero__subtitle">
+    {{ t('auth.hero.subtitle') }}
+  </p>
+
+  <!-- Feature list -->
+  <ul class="auth-hero__features">
+    <li>
+      <span class="auth-hero__feature-icon"><app-icon name="globe" [size]="16"></app-icon></span>
+      <span>{{ t('auth.hero.f1') }}</span>
+    </li>
+    <li>
+      <span class="auth-hero__feature-icon"><app-icon name="shield-check" [size]="16"></app-icon></span>
+      <span>{{ t('auth.hero.f2') }}</span>
+    </li>
+    <li>
+      <span class="auth-hero__feature-icon"><app-icon name="trending-up" [size]="16"></app-icon></span>
+      <span>{{ t('auth.hero.f3') }}</span>
+    </li>
+  </ul>
+
+  <p class="auth-hero__copy">{{ t('auth.hero.rights') }}</p>
+
+</section>
