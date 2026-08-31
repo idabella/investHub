@@ -12,15 +12,15 @@
 
 ---
 
-## 🌟 Présentation du Projet
+##  Présentation du Projet
 
 **Tunisia Invest** est une plateforme web moderne et hautement réactive qui centralise les opportunités économiques de la Tunisie et connecte directement les **investisseurs internationaux** avec des **experts conseils agréés** (juristes, fiscalistes, consultants stratégiques), des **partenaires locaux** et des **sociétés multinationales**.
 
 ---
 
-## 🚀 Fonctionnalités Clés
+##  Fonctionnalités Clés
 
-### 💼 1. Espace Privé de l'Expert (Mois 1)
+###  1. Espace Privé de l'Expert (Mois 1)
 * **Tableau de Bord Analytique (Dashboard)** : KPIs en temps réel (consultations mensuelles, taux de complétion, chiffre d'affaires net, note moyenne) et liste des prochains rendez-vous en visioconférence.
 * **Gestion des Consultations** : Traitement des demandes d'audit, consultation des dossiers d'investissement et transmission des recommandations techniques.
 * **Calendrier & Disponibilités** : Grille d'agenda interactive et configuration des plages horaires hebdomadaires.
@@ -30,7 +30,7 @@
 
 ---
 
-### 🌐 2. Portail Public & Vitrine d'Investissement (Mois 2)
+###  2. Portail Public & Vitrine d'Investissement (Mois 2)
 * **Page d'Accueil Immersive** : Hero banner animé, statistiques clés vérifiées, sélecteur de parcours par profil et opportunités d'affaires filtrables.
 * **Secteurs Stratégiques** : Fiches détaillées (Technologies IT, Agritech, Aéronautique, Énergies Renouvelables, Textile Technique, Logistique).
 * **Actualités & Événements** : Flux d'articles économiques avec filtres et calendrier des webinaires avec inscription en ligne.
@@ -38,7 +38,7 @@
 
 ---
 
-### 🔐 3. Authentification Multi-Rôles Sécurisée
+###  3. Authentification Multi-Rôles Sécurisée
 * **Connexion par rôle** : Redirection automatique vers l'espace de travail correspondant (Investisseur, Expert, Partenaire, Société).
 * **Inscription guidée en 2 étapes** : Sélection graphique du profil et formulaire contextuel avec jauge dynamique de force du mot de passe.
 * **Récupération de mot de passe** : Génération de jeton temporaire unique et réinitialisation sécurisée.
@@ -46,20 +46,20 @@
 
 ---
 
-### 🤖 4. Assistant Conversationnel Intelligent (Chatbot IA)
+###  4. Assistant Conversationnel Intelligent (Chatbot IA)
 * Connecté au modèle **Google Gemini** via une passerelle backend sécurisée.
 * Entraîné sur le cadre réglementaire et les incitations d'investissement en Tunisie.
 * Rendu typographique riche avec formatage Markdown en direct.
 
 ---
 
-### 🌍 5. Internationalisation Trilingue & Support RTL
+###  5. Internationalisation Trilingue & Support RTL
 * Support complet de 3 langues : **Français (`fr`)**, **Anglais (`en`)**, et **Arabe (`ar`)**.
 * Basculement automatique de l'orientation de l'interface en mode **RTL (Right-to-Left)** pour la langue arabe.
 
 ---
 
-## 🏗️ Architecture du Projet
+##  Architecture du Projet
 
 ```
 investHub_v2/
@@ -94,7 +94,7 @@ investHub_v2/
 
 ---
 
-## ⚡ Guide d'Installation & Démarrage
+##  Guide d'Installation & Démarrage
 
 ### Prérequis
 * **Node.js** (v18.x ou v20.x recommandé)
@@ -140,7 +140,7 @@ ng serve
 
 ---
 
-## 🔑 Compte de Démonstration (Expert)
+##  Compte de Démonstration (Expert)
 
 Pour tester immédiatement l'espace expert avec des données pré-remplies :
 * **Email** : `mehdi@mbs-counsel.tn`
@@ -148,24 +148,10 @@ Pour tester immédiatement l'espace expert avec des données pré-remplies :
 
 *(Les nouveaux comptes créés via la page d'inscription démarrent avec un espace de travail vierge à personnaliser).*
 
----
-
-## 📄 Compilation des Rapports LaTeX
-
-Les codes sources des rapports sont disponibles dans le dossier `rapport/` :
-* **`rapport.tex`** : Rapport complet du projet sur les 2 mois.
-* **`architecture_projet.tex`** : Guide synthétique d'architecture logicielle (5 pages).
-
-Pour les compiler en PDF :
-```bash
-cd rapport
-pdflatex rapport.tex
-pdflatex architecture_projet.tex
-```
 
 ---
 
-## 👤 Auteur
+##  Auteur
 
 * **Mustapha Idabella** — *Développeur Full-Stack & Élève Ingénieur*
 * Projet réalisé dans le cadre de la session professionnelle 2026.
